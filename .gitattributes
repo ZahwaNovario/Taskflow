@@ -1,0 +1,4 @@
+# Normalisasi line ending: simpan LF di repo agar konsisten lintas OS.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
