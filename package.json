@@ -1,0 +1,50 @@
+{
+  "name": "taskflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "perf:check": "node scripts/perf-check.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "icons": "node scripts/generate-icons.mjs",
+    "seed:dev": "node scripts/seed-dev.mjs",
+    "db:check": "node scripts/db-check.mjs && node scripts/db-check-members.mjs && node scripts/db-check-tasks.mjs && node scripts/db-check-realtime.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.4",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
+    "next": "16.5.3",
+    "next-intl": "^4.17.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}
