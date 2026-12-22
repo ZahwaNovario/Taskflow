@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>F-04 · Space, icons &amp; accessibility</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C7441D'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='600' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/components.css">
+<link rel="stylesheet" href="../../kit/screens.css">
+<link rel="stylesheet" href="../../kit/boards.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f5f1e8; }
+  body { width: fit-content; min-width: 100%; }
+  .frame { margin: 0; }
+</style>
+</head>
+<body data-frame-id="F-04">
+<div class="frame bd" data-screen="F-04" data-title="F-04 · Space, icons &amp; accessibility">
+    <header class="bd-mast">
+      <div>
+        <div class="k">00 — Cover & Foundations · Space & access</div>
+        <h1>A 4px rhythm, <em>legible</em> by default.</h1>
+        <p class="lede">Spacing, radius, elevation, a 48-icon set, tested contrast pairs and the four breakpoints every screen is built against. The kit avoids viewport units so each frame captures as a fixed artboard.</p>
+      </div>
+      <div class="bd-meta">
+        <div class="idx">F <span>—</span> 04</div>
+        <div class="rule"></div>
+        <div class="who">Taskflow · Editorial Desk</div>
+        <div class="who">00 — Cover &amp; Foundations</div>
+      </div>
+    </header>
+    
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">01</span><h2>Spacing — 4px base</h2><span class="note">Generous gutters on the page, tight rhythm inside components. Spacing tokens are named by step, not by pixel value.</span></div><div class="bd-split g20">
+      <div class="bd-card">
+        <div class="space-row"><div class="t">space-1</div><div><div class="b" style="width:5%"></div></div><div class="v">4px</div></div><div class="space-row"><div class="t">space-2</div><div><div class="b" style="width:10%"></div></div><div class="v">8px</div></div><div class="space-row"><div class="t">space-3</div><div><div class="b" style="width:15%"></div></div><div class="v">12px</div></div><div class="space-row"><div class="t">space-4</div><div><div class="b" style="width:20%"></div></div><div class="v">16px</div></div><div class="space-row"><div class="t">space-5</div><div><div class="b" style="width:25%"></div></div><div class="v">20px</div></div><div class="space-row"><div class="t">space-6</div><div><div class="b" style="width:30%"></div></div><div class="v">24px</div></div><div class="space-row"><div class="t">space-8</div><div><div class="b" style="width:40%"></div></div><div class="v">32px</div></div><div class="space-row"><div class="t">space-10</div><div><div class="b" style="width:50%"></div></div><div class="v">40px</div></div><div class="space-row"><div class="t">space-12</div><div><div class="b" style="width:60%"></div></div><div class="v">48px</div></div><div class="space-row"><div class="t">space-16</div><div><div class="b" style="width:80%"></div></div><div class="v">64px</div></div><div class="space-row"><div class="t">space-20</div><div><div class="b" style="width:100%"></div></div><div class="v">80px</div></div>
+      </div>
+      <div class="bd-stack">
+        <div class="bd-card">
+          <div class="bd-cap">Radius</div>
+          <div class="rad-box" style="margin-top:14px;justify-content:space-between">
+            <div class="rad-item"><div class="r" style="border-radius:6px"></div><div class="l"><b>6px</b>sm · badges, ticks, kbd</div></div><div class="rad-item"><div class="r" style="border-radius:10px"></div><div class="l"><b>10px</b>md · inputs, buttons</div></div><div class="rad-item"><div class="r" style="border-radius:14px"></div><div class="l"><b>14px</b>lg · cards, drawer, toast</div></div><div class="rad-item"><div class="r" style="border-radius:20px"></div><div class="l"><b>20px</b>xl · dialogs, auth card</div></div><div class="rad-item"><div class="r" style="border-radius:999px"></div><div class="l"><b>999</b>full · avatars, pills, FAB</div></div>
+          </div>
+        </div>
+        <div class="bd-card">
+          <div class="bd-cap">Elevation — three shadows and a ring</div>
+          <div class="bd-grid c4 g12" style="margin-top:12px">
+            <div class="sh-card" style="box-shadow:var(--shadow-card)"><div class="sh-demo" style="box-shadow:none"></div><div class="nm">shadow-card</div><div class="vl">Cards, tables, auth card</div></div>
+            <div class="sh-card" style="box-shadow:var(--shadow-raised)"><div class="sh-demo" style="box-shadow:none"></div><div class="nm">shadow-raised</div><div class="vl">Dialogs, toasts, drawer</div></div>
+            <div class="sh-card" style="box-shadow:var(--shadow-pop)"><div class="sh-demo" style="box-shadow:none"></div><div class="nm">shadow-pop</div><div class="vl">Popovers, menus</div></div>
+            <div class="sh-card"><div class="ring-demo">Focus ring</div><div class="nm">focus-ring</div><div class="vl">0 0 0 3px cobalt/28%</div></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">02</span><h2>Iconography</h2><span class="note">48 icons drawn for Taskflow on a 24px grid: 1.75px stroke, round caps and joins, currentColor. Lucide-compatible names so code can import the same shapes.</span></div><div class="bd-split wide-left g20">
+      <div class="bd-card" style="padding:16px">
+        <div class="ic-grid">
+          <div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>plus</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>x</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.2-4.2"/></svg><span>search</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>chevron-down</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>chevron-right</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>arrow-right</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>arrow-left</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>check</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>check-circle</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>trash</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>rotate-ccw</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>users</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>user</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg><span>sliders</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg><span>columns</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span>list</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>calendar</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg><span>clock</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>alert-triangle</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>alert-circle</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>info</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>mail</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>lock</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>eye</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>more-horizontal</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg><span>more-vertical</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span>flag</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54Z"/></svg><span>filter</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>globe</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>log-out</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>refresh</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span>menu</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg><span>grip</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>pencil</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>inbox</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>send</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>link</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>copy</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>folder</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg><span>key</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>shield</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>monitor</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>smartphone</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>tablet</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg><span>panel-left</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg><span>arrow-up-down</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg><span>corner-down-left</span></div><div class="ic-cell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg><span>arrow-up-right</span></div>
+        </div>
+      </div>
+      <div class="bd-stack">
+        <div class="bd-card">
+          <div class="bd-cap">Sizes &amp; usage</div>
+          <div class="bd-stack" style="margin-top:12px;gap:10px">
+            <div class="bd-row"><span class="bd-cap" style="width:92px">16px · inline</span><span class="bd-row" style="gap:8px;color:var(--ink-700)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+            <div class="bd-row"><span class="bd-cap" style="width:92px">18px · default</span><span class="bd-row" style="gap:8px;color:var(--ink-700)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.2-4.2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></span></div>
+            <div class="bd-row"><span class="bd-cap" style="width:92px">20–24px · nav</span><span class="bd-row" style="gap:8px;color:var(--ink-700)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+          </div>
+        </div>
+        <div class="bd-card">
+          <div class="bd-cap">Rules</div>
+          <ul class="bd-p" style="margin:10px 0 0;padding-left:18px;line-height:24px">
+            <li>Never use emoji as an icon. Logos and avatars are the only custom graphics.</li>
+            <li>Icons always sit beside a text label in navigation and buttons — except icon-only actions, which need an accessible name.</li>
+            <li>Status is shown by a dot plus text; priority by three bars plus text; overdue by a left card edge, a badge and a label.</li>
+            <li>Stroke 1.75px at 18px, 2px at 16px or smaller so tiny glyphs keep their weight.</li>
+          </ul>
+        </div>
+        <div class="bd-card dark" style="display:flex;align-items:center;gap:16px">
+          <a class="logo " href="#"><span class="mark">T</span><span class="word">Taskflow</span></a>
+          <div style="font-size:12px;line-height:18px;color:var(--ink-300);border-left:1px solid rgba(250,247,241,.16);padding-left:16px">The mark: a persimmon tile with a Fraunces “T”. Clear space equals the tile's corner radius.</div>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">03</span><h2>Accessibility — tested pairs</h2><span class="note">WCAG 2.x contrast computed from token hex codes. Body text needs 4.5:1, large text and UI edges need 3:1. Nothing in the product relies on colour alone.</span></div><div class="bd-grid c2 g12">
+      <div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-900)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Primary text on canvas</div><div class="ps">ink-900 #1B1A17 on paper-100 #F5F1E8</div></div>
+    <span class="ratio">15.44:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-600)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Secondary copy on canvas</div><div class="ps">ink-600 #4A453C on paper-100 #F5F1E8</div></div>
+    <span class="ratio">8.44:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-500)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Kickers, meta on canvas</div><div class="ps">ink-500 #6A6357 on paper-100 #F5F1E8</div></div>
+    <span class="ratio">5.27:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-500)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Placeholders, muted text in fields</div><div class="ps">ink-500 #6A6357 on white #FFFFFF</div></div>
+    <span class="ratio">5.94:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-300)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Secondary text on the sidebar</div><div class="ps">ink-300 #B4AC9E on ink-950 #151310</div></div>
+    <span class="ratio">8.24:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-400)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Muted labels on dark</div><div class="ps">ink-400 #8A8377 on ink-950 #151310</div></div>
+    <span class="ratio">4.94:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--paper-50)">Aa</span></span></span>
+    <div class="pinfo"><div class="pt">Sidebar & cover text</div><div class="ps">paper-50 #FAF7F1 on ink-950 #151310</div></div>
+    <span class="ratio">17.34:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:#fff;font-size:11px;font-weight:600">Save</span></span></span>
+    <div class="pinfo"><div class="pt">Primary action label</div><div class="ps">#FFFFFF on persimmon-600 #C7441D</div></div>
+    <span class="ratio">4.91:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--persimmon-700);font-size:11px;font-weight:600">Kicker</span></span></span>
+    <div class="pinfo"><div class="pt">Accent text on paper</div><div class="ps">persimmon-700 #A53816 on paper-100 #F5F1E8</div></div>
+    <span class="ratio">5.86:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--persimmon-400);font-size:11px;font-weight:600">Kicker</span></span></span>
+    <div class="pinfo"><div class="pt">Accent text on dark panels</div><div class="ps">persimmon-400 #EE7A54 on ink-950 #151310</div></div>
+    <span class="ratio">6.66:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--ink-600);font-size:11px;font-weight:600">To do</span></span></span>
+    <div class="pinfo"><div class="pt">Neutral badges</div><div class="ps">ink-600 #4A453C on paper-200 #E9E2D5</div></div>
+    <span class="ratio">7.39:1 · AA</span>
+  </div><div class="pair" style="">
+    <span class="pchip"><span style="font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1"><span style="color:var(--red-700);font-size:11px;font-weight:600">Overdue</span></span></span>
+    <div class="pinfo"><div class="pt">Overdue & high priority</div><div class="ps">red-700 #942A21 on red-100 #FBE3DF</div></div>
+    <span class="ratio">6.57:1 · AA</span>
+  </div>
+    </div>
+    <div class="bd-grid c4 g12" style="margin-top:14px">
+      <div class="bd-card" style="padding:13px 14px"><div class="bd-row" style="gap:8px"><span class="chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bd-h3">Focus visible</span></div><p class="bd-p" style="margin-top:5px">2px cobalt-500 border + 3px 28% ring on every input, button and menu item.</p></div>
+      <div class="bd-card" style="padding:13px 14px"><div class="bd-row" style="gap:8px"><span class="chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bd-h3">Touch targets</span></div><p class="bd-p" style="margin-top:5px">44×44px minimum on mobile; 40px controls on desktop; 32px only for dense secondary actions.</p></div>
+      <div class="bd-card" style="padding:13px 14px"><div class="bd-row" style="gap:8px"><span class="chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bd-h3">Not colour-only</span></div><p class="bd-p" style="margin-top:5px">Status pills carry text, priority carries bars + text, overdue adds a badge + left edge.</p></div>
+      <div class="bd-card" style="padding:13px 14px"><div class="bd-row" style="gap:8px"><span class="chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="bd-h3">Motion</span></div><p class="bd-p" style="margin-top:5px">120–280ms ease-out, never bouncing. Respect <code class="code">prefers-reduced-motion</code>.</p></div>
+    </div>
+    <p class="bd-p" style="margin-top:10px">Non-text pairs (≥ 3:1): persimmon-500 on white 3.73:1 for the mark, dots, FAB glyph and selected card edge. ink-400 is kept for large decorative marks only — labels and placeholders use ink-500 or darker.</p></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">04</span><h2>Breakpoints &amp; responsive rules</h2><span class="note">Fixed artboards were designed at 390×844, 768×1024, 1024×768 and 1440×900. Tablet portrait and landscape are both covered.</span></div><div class="bd-grid c4 g16">
+      <div class="bp-card">
+        <div class="top"><span class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Mobile</span><span class="px">< 768px · ref 390×844</span></div>
+        <div class="bp-vis"><div class="body"><i></i><i></i><i></i></div></div>
+        <ul><li>Bottom nav (72px) replaces the sidebar</li><li>Board becomes a tabbed single column of cards</li><li>FAB opens quick add; task view is full-screen</li><li>Filter & status pickers are bottom sheets</li><li>Tables turn into stacked cards; dialogs become sheets</li></ul>
+      </div><div class="bp-card">
+        <div class="top"><span class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg>Tablet portrait</span><span class="px">768 – 1023px · ref 768×1024</span></div>
+        <div class="bp-vis"><span class="nav" style="width:9%"></span><div class="body"><i></i><i></i><i></i></div></div>
+        <ul><li>72px icon rail, labels hidden</li><li>Board keeps fixed 292px columns; horizontal scroll with a visible hint</li><li>Task drawer is 480px wide over a scrim</li><li>Two-column panels collapse to one</li><li>Settings & members drop secondary columns</li></ul>
+      </div><div class="bp-card">
+        <div class="top"><span class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Tablet landscape</span><span class="px">1024 – 1279px · ref 1024×768</span></div>
+        <div class="bp-vis"><span class="nav" style="width:7%"></span><div class="body"><i></i><i></i><i></i></div></div>
+        <ul><li>Icon rail stays; content padding 24px</li><li>Three fixed columns fit: 290px each, no scroll</li><li>Drawer is 480px, docked right</li><li>Page actions stay on one row</li></ul>
+      </div><div class="bp-card">
+        <div class="top"><span class="nm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Desktop</span><span class="px">≥ 1280px · ref 1440×900</span></div>
+        <div class="bp-vis"><span class="nav" style="width:17%"></span><div class="body"><i></i><i></i><i></i></div></div>
+        <ul><li>244px sidebar with workspace block and language switch</li><li>Board: three fluid columns, 20px gutter, 32px gutters</li><li>Drawer 560px; dialogs 460–600px centered</li><li>Members table shows email; settings use a 2-column layout</li></ul>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">05</span><h2>Layout constants</h2><span class="note">Fixed numbers used across frames. They live once in tokens and are reused by the kit and by implementation.</span></div><div class="bd-grid c4 g16">
+      <div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Sidebar</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">244px</div>
+        <p class="bd-p" style="margin-top:6px">Desktop ≥ 1280px. Rail: 72px below 1280px. Bottom nav: 72px below 768px.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Task drawer</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">560px</div>
+        <p class="bd-p" style="margin-top:6px">480px on tablet. Full-screen view below 768px with a sticky action bar.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Dialog</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">460px</div>
+        <p class="bd-p" style="margin-top:6px">600px for the create-task dialog. Centered over ink-950/62% scrim.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Page gutters</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">32px</div>
+        <p class="bd-p" style="margin-top:6px">24px on tablet, 16px on mobile. Max reading width 640px, board gutters 20px (16px tablet).</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Board column</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">fluid / 292px</div>
+        <p class="bd-p" style="margin-top:6px">Three fluid columns on desktop; fixed 292px columns with horizontal scroll on tablet.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Quick add popover</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">404px</div>
+        <p class="bd-p" style="margin-top:6px">Anchored under the page action; becomes a bottom sheet on mobile.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">FAB</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">54px</div>
+        <p class="bd-p" style="margin-top:6px">Mobile only, 18px from the right edge, 86px from the bottom — above the bottom nav.</p>
+      </div><div class="bd-card" style="padding:16px 18px">
+        <div class="bd-cap">Touch target</div>
+        <div class="display t-d5" style="margin-top:6px;font-size:24px;line-height:28px">44px</div>
+        <p class="bd-p" style="margin-top:6px">Minimum tappable height on mobile inputs, chips, list rows and icon buttons.</p>
+      </div>
+    </div></section>
+  
+  </div>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

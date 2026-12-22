@@ -1,0 +1,87 @@
+[
+  {
+    "file": "f01.woff2",
+    "bytes": 22112,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjdfeQ_5Y.woff2"
+  },
+  {
+    "file": "f02.woff2",
+    "bytes": 71016,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjdPeQ_5Y.woff2"
+  },
+  {
+    "file": "f03.woff2",
+    "bytes": 81544,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU58FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChjeveQ.woff2"
+  },
+  {
+    "file": "f04.woff2",
+    "bytes": 19812,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCBTeO-U.woff2"
+  },
+  {
+    "file": "f05.woff2",
+    "bytes": 59472,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2"
+  },
+  {
+    "file": "f06.woff2",
+    "bytes": 67380,
+    "source": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2"
+  },
+  {
+    "file": "f07.woff2",
+    "bytes": 7420,
+    "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2"
+  },
+  {
+    "file": "f08.woff2",
+    "bytes": 15084,
+    "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2"
+  },
+  {
+    "file": "f09.woff2",
+    "bytes": 8004,
+    "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2"
+  },
+  {
+    "file": "f10.woff2",
+    "bytes": 16512,
+    "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2"
+  },
+  {
+    "file": "f11.woff2",
+    "bytes": 29400,
+    "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2"
+  },
+  {
+    "file": "f12.woff2",
+    "bytes": 6176,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrodmgPn.woff2"
+  },
+  {
+    "file": "f13.woff2",
+    "bytes": 12940,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrMdmgPn.woff2"
+  },
+  {
+    "file": "f14.woff2",
+    "bytes": 5812,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFg08vz7ehw.woff2"
+  },
+  {
+    "file": "f15.woff2",
+    "bytes": 7696,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrgdmgPn.woff2"
+  },
+  {
+    "file": "f16.woff2",
+    "bytes": 14696,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrkdmgPn.woff2"
+  },
+  {
+    "file": "f17.woff2",
+    "bytes": 23128,
+    "source": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2"
+  }
+]

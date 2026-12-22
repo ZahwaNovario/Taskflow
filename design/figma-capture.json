@@ -1,0 +1,344 @@
+{
+  "fileKey": "vZm4RQa5qmX8xqDR16X9bU",
+  "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU",
+  "fileUrl": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=3-2",
+  "capturedAt": "2026-12-22T05:26:19.501Z",
+  "completedAt": "2026-12-22T05:36:55.735Z",
+  "method": "generate_figma_design (bindVariables=true), one capture per frame, sequential; local HTML kit served at http://localhost:4173/dist/s/<slug>.html",
+  "pages": {
+    "0:1": "00 — Cover & Foundations",
+    "2:4": "01 — Components",
+    "2:5": "02 — Product Screens"
+  },
+  "frames": {
+    "F-01": {
+      "slug": "f01-cover",
+      "title": "F-01 · Cover & index",
+      "page": "0:1",
+      "nodeId": "3:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=3-2"
+    },
+    "F-02": {
+      "slug": "f02-color",
+      "title": "F-02 · Colour & surfaces",
+      "page": "0:1",
+      "nodeId": "4:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=4-2"
+    },
+    "F-03": {
+      "slug": "f03-typography",
+      "title": "F-03 · Typography",
+      "page": "0:1",
+      "nodeId": "5:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=5-2"
+    },
+    "F-04": {
+      "slug": "f04-layout-accessibility",
+      "title": "F-04 · Space, icons & accessibility",
+      "page": "0:1",
+      "nodeId": "6:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=6-2"
+    },
+    "C-01": {
+      "slug": "c01-controls",
+      "title": "C-01 · Buttons, inputs & controls",
+      "page": "2:4",
+      "nodeId": "7:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=7-2"
+    },
+    "C-02": {
+      "slug": "c02-badges-cards-nav",
+      "title": "C-02 · Badges, avatars, cards & navigation",
+      "page": "2:4",
+      "nodeId": "8:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=8-2"
+    },
+    "C-03": {
+      "slug": "c03-overlays-states",
+      "title": "C-03 · Overlays, feedback & states",
+      "page": "2:4",
+      "nodeId": "9:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=9-2"
+    },
+    "C-04": {
+      "slug": "c04-handoff",
+      "title": "C-04 · Design → code handoff",
+      "page": "2:4",
+      "nodeId": "13:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=13-2"
+    },
+    "D01": {
+      "slug": "d01-sign-in",
+      "title": "D01 · Sign in",
+      "page": "2:5",
+      "nodeId": "10:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=10-2"
+    },
+    "D02": {
+      "slug": "d02-create-account",
+      "title": "D02 · Create account",
+      "page": "2:5",
+      "nodeId": "11:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=11-2"
+    },
+    "D03": {
+      "slug": "d03-check-email",
+      "title": "D03 · Check your email",
+      "page": "2:5",
+      "nodeId": "12:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=12-2"
+    },
+    "D04": {
+      "slug": "d04-create-workspace",
+      "title": "D04 · Create workspace",
+      "page": "2:5",
+      "nodeId": "14:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=14-2"
+    },
+    "D05": {
+      "slug": "d05-accept-invite",
+      "title": "D05 · Accept invitation",
+      "page": "2:5",
+      "nodeId": "15:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=15-2"
+    },
+    "D06": {
+      "slug": "d06-board-owner",
+      "title": "D06 · Board — Owner",
+      "page": "2:5",
+      "nodeId": "16:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=16-2"
+    },
+    "D07": {
+      "slug": "d07-board-member",
+      "title": "D07 · Board — Member",
+      "page": "2:5",
+      "nodeId": "17:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=17-2"
+    },
+    "D08": {
+      "slug": "d08-board-filtered",
+      "title": "D08 · Board — My tasks + Overdue",
+      "page": "2:5",
+      "nodeId": "18:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=18-2"
+    },
+    "D09": {
+      "slug": "d09-list-owner",
+      "title": "D09 · List — Owner",
+      "page": "2:5",
+      "nodeId": "19:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=19-2"
+    },
+    "D10": {
+      "slug": "d10-quick-add",
+      "title": "D10 · Quick add — Board",
+      "page": "2:5",
+      "nodeId": "20:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=20-2"
+    },
+    "D11": {
+      "slug": "d11-task-owner",
+      "title": "D11 · Task — Owner / Creator",
+      "page": "2:5",
+      "nodeId": "21:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=21-2"
+    },
+    "D12": {
+      "slug": "d12-task-assignee",
+      "title": "D12 · Task — Assignee",
+      "page": "2:5",
+      "nodeId": "22:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=22-2"
+    },
+    "D13": {
+      "slug": "d13-task-readonly",
+      "title": "D13 · Task — Read-only",
+      "page": "2:5",
+      "nodeId": "23:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=23-2"
+    },
+    "D14": {
+      "slug": "d14-create-task",
+      "title": "D14 · Create task dialog",
+      "page": "2:5",
+      "nodeId": "24:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=24-2"
+    },
+    "D15": {
+      "slug": "d15-confirm-trash",
+      "title": "D15 · Confirm move to Trash",
+      "page": "2:5",
+      "nodeId": "25:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=25-2"
+    },
+    "D16": {
+      "slug": "d16-trash-owner",
+      "title": "D16 · Trash — Owner",
+      "page": "2:5",
+      "nodeId": "26:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=26-2"
+    },
+    "D17": {
+      "slug": "d17-confirm-permanent",
+      "title": "D17 · Confirm permanent delete",
+      "page": "2:5",
+      "nodeId": "27:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=27-2"
+    },
+    "D18": {
+      "slug": "d18-members-owner",
+      "title": "D18 · Members — Owner",
+      "page": "2:5",
+      "nodeId": "28:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=28-2"
+    },
+    "D19": {
+      "slug": "d19-invite-dialog",
+      "title": "D19 · Invite member dialog",
+      "page": "2:5",
+      "nodeId": "29:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=29-2"
+    },
+    "D20": {
+      "slug": "d20-settings-owner",
+      "title": "D20 · Settings — Owner",
+      "page": "2:5",
+      "nodeId": "30:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=30-2"
+    },
+    "D21": {
+      "slug": "d21-profile-member",
+      "title": "D21 · Profile & language — Member",
+      "page": "2:5",
+      "nodeId": "31:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=31-2"
+    },
+    "D22": {
+      "slug": "d22-board-loading",
+      "title": "D22 · Board — Loading",
+      "page": "2:5",
+      "nodeId": "32:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=32-2"
+    },
+    "D23": {
+      "slug": "d23-board-empty",
+      "title": "D23 · Board — Empty",
+      "page": "2:5",
+      "nodeId": "33:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=33-2"
+    },
+    "D24": {
+      "slug": "d24-board-error",
+      "title": "D24 · Board — Error",
+      "page": "2:5",
+      "nodeId": "34:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=34-2"
+    },
+    "D25": {
+      "slug": "d25-board-id",
+      "title": "D25 · Board — Owner (Bahasa Indonesia)",
+      "page": "2:5",
+      "nodeId": "35:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=35-2"
+    },
+    "D26": {
+      "slug": "d26-members-member",
+      "title": "D26 · Members — Member",
+      "page": "2:5",
+      "nodeId": "36:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=36-2"
+    },
+    "T01": {
+      "slug": "t01-board-portrait",
+      "title": "T01 · Board — Tablet portrait (768×1024)",
+      "page": "2:5",
+      "nodeId": "37:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=37-2"
+    },
+    "T02": {
+      "slug": "t02-task-portrait",
+      "title": "T02 · Task drawer — Tablet portrait (768×1024)",
+      "page": "2:5",
+      "nodeId": "38:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=38-2"
+    },
+    "T03": {
+      "slug": "t03-board-landscape",
+      "title": "T03 · Board — Tablet landscape (1024×768)",
+      "page": "2:5",
+      "nodeId": "39:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=39-2"
+    },
+    "T04": {
+      "slug": "t04-task-landscape",
+      "title": "T04 · Task drawer (assignee) — Tablet landscape (1024×768)",
+      "page": "2:5",
+      "nodeId": "40:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=40-2"
+    },
+    "M01": {
+      "slug": "m01-sign-in",
+      "title": "M01 · Sign in",
+      "page": "2:5",
+      "nodeId": "41:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=41-2"
+    },
+    "M02": {
+      "slug": "m02-board-owner",
+      "title": "M02 · Board — Owner",
+      "page": "2:5",
+      "nodeId": "42:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=42-2"
+    },
+    "M03": {
+      "slug": "m03-task-assignee",
+      "title": "M03 · Task — Assignee (full-screen)",
+      "page": "2:5",
+      "nodeId": "43:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=43-2"
+    },
+    "M04": {
+      "slug": "m04-quick-add",
+      "title": "M04 · Quick add sheet",
+      "page": "2:5",
+      "nodeId": "44:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=44-2"
+    },
+    "M05": {
+      "slug": "m05-filters",
+      "title": "M05 · Filters sheet",
+      "page": "2:5",
+      "nodeId": "45:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=45-2"
+    },
+    "M06": {
+      "slug": "m06-status-picker",
+      "title": "M06 · Status picker sheet",
+      "page": "2:5",
+      "nodeId": "46:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=46-2"
+    },
+    "M07": {
+      "slug": "m07-members-owner",
+      "title": "M07 · Members — Owner",
+      "page": "2:5",
+      "nodeId": "47:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=47-2"
+    },
+    "M08": {
+      "slug": "m08-trash-owner",
+      "title": "M08 · Trash — Owner",
+      "page": "2:5",
+      "nodeId": "48:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=48-2"
+    },
+    "M09": {
+      "slug": "m09-task-readonly",
+      "title": "M09 · Task — Read-only",
+      "page": "2:5",
+      "nodeId": "49:2",
+      "url": "https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=49-2"
+    }
+  }
+}

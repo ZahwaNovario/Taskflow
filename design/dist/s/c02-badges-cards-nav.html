@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>C-02 · Badges, avatars, cards &amp; navigation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C7441D'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='600' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/components.css">
+<link rel="stylesheet" href="../../kit/screens.css">
+<link rel="stylesheet" href="../../kit/boards.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f5f1e8; }
+  body { width: fit-content; min-width: 100%; }
+  .frame { margin: 0; }
+</style>
+</head>
+<body data-frame-id="C-02">
+<div class="frame bd" data-screen="C-02" data-title="C-02 · Badges, avatars, cards &amp; navigation">
+    <header class="bd-mast">
+      <div>
+        <div class="k">01 — Components · Signals, cards & navigation</div>
+        <h1>Index cards, <em>initialled</em> badges, one dark rail.</h1>
+        <p class="lede">The parts that repeat on every screen: status and priority signals, five member avatars, the task card in six states, the column header, the list row, and the three navigation forms across breakpoints.</p>
+      </div>
+      <div class="bd-meta">
+        <div class="idx">C <span>—</span> 02</div>
+        <div class="rule"></div>
+        <div class="who">Taskflow · Editorial Desk</div>
+        <div class="who">01 — Components</div>
+      </div>
+    </header>
+    
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">01</span><h2>Badges &amp; signals</h2><span class="note">Shape and text always repeat what colour says. Status = dot + word, priority = three bars + word, due = calendar or a filled badge.</span></div><div class="bd-grid c4 g16">
+      <div class="bd-card plain">
+        <div class="bd-cap">Status</div>
+        <div class="bd-stack" style="margin-top:12px;align-items:flex-start;gap:9px"><span class="badge todo"><span class="dot"></span>To do</span><span class="badge progress"><span class="dot"></span>In progress</span><span class="badge done"><span class="dot"></span>Done</span></div>
+        <p class="bd-p" style="margin-top:12px">Dot colours: ink-400, cobalt-500, green-600. Labels: To do · In progress · Done.</p>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap">Priority</div>
+        <div class="bd-stack" style="margin-top:12px;align-items:flex-start;gap:9px"><span class="badge prio low"><span class="bars"><i></i><i></i><i></i></span>Low</span><span class="badge prio medium"><span class="bars"><i></i><i></i><i></i></span>Medium</span><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></div>
+        <p class="bd-p" style="margin-top:12px">1, 2 or 3 bars light up. Low = neutral, Medium = amber, High = red.</p>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap">Due signals</div>
+        <div class="bd-stack" style="margin-top:12px;align-items:flex-start;gap:9px">
+          <span class="due"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Fri, 25 Dec</span>
+          <span class="badge today">Due today</span>
+          <span class="badge overdue">Overdue · 3d</span>
+        </div>
+        <p class="bd-p" style="margin-top:12px">Normal dates stay quiet. Today turns amber; past-due turns red and adds a 3px left edge on the card.</p>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap">Roles &amp; meta</div>
+        <div class="bd-row" style="margin-top:12px;gap:8px">
+          <span class="badge accent"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>Owner</span>
+          <span class="badge neutral">Member</span>
+          <span class="pill-note accent">You</span>
+          <span class="pill-note">View only</span>
+          <span class="pill-note red"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Owner only</span>
+        </div>
+        <div class="bd-row" style="margin-top:10px;gap:8px"><span class="pill-note green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Saved</span><span class="pill-note blue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Info</span><span class="pill-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>Updated 2h ago</span></div>
+        <p class="bd-p" style="margin-top:12px">Role pills, read-only notes, pending invitations and state chips.</p>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">02</span><h2>Avatars</h2><span class="note">Initials only — no photos, no illustrated faces. Each member keeps one colour everywhere in the product.</span></div><div class="bd-split wide-left g20">
+      <div class="bd-card plain" style="padding:22px 24px">
+        <div class="bd-row" style="align-items:flex-end;gap:24px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw xs" title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">xs · 22</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw sm" title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">sm · 24</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw " title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">md · 28</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw lg" title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">lg · 36</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw xl" title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">xl · 48</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-rw xxl" title="Raka Wijaya">RW</span><div class="bd-cap" style="letter-spacing:.04em">xxl · 64</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span class="avatar av-un "><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div class="bd-cap" style="letter-spacing:.04em">unassigned</div></div>
+        </div>
+        <div class="divider" style="margin:20px 0 18px"></div>
+        <div class="bd-row" style="gap:22px;align-items:center">
+          <div class="flex" style="gap:0">
+            <span style="margin-left:0;border-radius:999px;box-shadow:0 0 0 2px #fff;display:inline-flex"><span class="avatar av-rw md" title="Raka Wijaya">RW</span></span><span style="margin-left:-8px;border-radius:999px;box-shadow:0 0 0 2px #fff;display:inline-flex"><span class="avatar av-mk md" title="Maya Kusuma">MK</span></span><span style="margin-left:-8px;border-radius:999px;box-shadow:0 0 0 2px #fff;display:inline-flex"><span class="avatar av-dp md" title="Dimas Putra">DP</span></span><span style="margin-left:-8px;border-radius:999px;box-shadow:0 0 0 2px #fff;display:inline-flex"><span class="avatar av-sw md" title="Sari Wulandari">SW</span></span>
+            <span style="margin-left:-8px;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--paper-200);color:var(--ink-600);font-family:var(--font-mono);font-size:9px;font-weight:600;box-shadow:0 0 0 2px #fff">+1</span>
+          </div>
+          <span class="bd-p" style="max-width:420px">Stack avatars only in invitation summaries and “who's here” blocks. In lists, every name keeps its own avatar and text.</span>
+        </div>
+      </div>
+      <div class="bd-card" style="padding:18px 20px">
+        <div class="bd-cap">Palette — one colour per person</div>
+        <div class="bd-stack" style="margin-top:12px;gap:9px">
+          <div class="bd-row" style="gap:10px"><span class="avatar av-rw" style="width:28px;height:28px;font-size:10px">RW</span><span style="flex:1;font-size:13px;font-weight:500;color:var(--ink-900)">Raka Wijaya</span><span class="mono-s" style="color:var(--ink-500)">persimmon-600 · #c7441d</span><span class="bd-cap" style="width:48px;text-align:right">Owner</span></div><div class="bd-row" style="gap:10px"><span class="avatar av-mk" style="width:28px;height:28px;font-size:10px">MK</span><span style="flex:1;font-size:13px;font-weight:500;color:var(--ink-900)">Maya Kusuma</span><span class="mono-s" style="color:var(--ink-500)">cobalt-600 · #2347c4</span><span class="bd-cap" style="width:48px;text-align:right">Member</span></div><div class="bd-row" style="gap:10px"><span class="avatar av-dp" style="width:28px;height:28px;font-size:10px">DP</span><span style="flex:1;font-size:13px;font-weight:500;color:var(--ink-900)">Dimas Putra</span><span class="mono-s" style="color:var(--ink-500)">green-600 · #2a7355</span><span class="bd-cap" style="width:48px;text-align:right">Member</span></div><div class="bd-row" style="gap:10px"><span class="avatar av-sw" style="width:28px;height:28px;font-size:10px">SW</span><span style="flex:1;font-size:13px;font-weight:500;color:var(--ink-900)">Sari Wulandari</span><span class="mono-s" style="color:var(--ink-500)">amber-700 · #855403</span><span class="bd-cap" style="width:48px;text-align:right">Member</span></div><div class="bd-row" style="gap:10px"><span class="avatar av-th" style="width:28px;height:28px;font-size:10px">TH</span><span style="flex:1;font-size:13px;font-weight:500;color:var(--ink-900)">Theo Hartanto</span><span class="mono-s" style="color:var(--ink-500)">ink-700 · #35312b</span><span class="bd-cap" style="width:48px;text-align:right">Member</span></div>
+        </div>
+        <p class="bd-p" style="margin-top:12px">White initials on every swatch pass AA for bold 10–20px labels. Unassigned is a paper-150 circle with an ink-500 person glyph.</p>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">03</span><h2>Task card anatomy</h2><span class="note">The index card is the core object of the product. Six parts, always in the same order, at every breakpoint.</span></div><div class="bd-split wide-left g20">
+      <div>
+        <div class="bd-card" style="background:var(--paper-50);padding:30px 26px 26px;display:flex;justify-content:center">
+          <div style="position:relative;width:360px">
+            <article class="card today">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></span>
+      <span class="badge today">Due today</span>
+    </div>
+    <div class="card-title">Review homepage wireframes before the client call</div>
+    
+    <div class="card-foot">
+      <span class="card-person"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span class="nm">Dimas Putra</span></span>
+      <span class="card-id">T-014</span>
+    </div>
+  </article>
+            <span class="anno-dot" style="left:34px;top:-11px">1</span>
+            <span class="anno-dot" style="right:56px;top:-11px">2</span>
+            <span class="anno-dot" style="left:-11px;top:62px">3</span>
+            <span class="anno-dot" style="left:-11px;bottom:52px">4</span>
+            <span class="anno-dot" style="left:14px;bottom:-11px">5</span>
+            <span class="anno-dot" style="right:12px;bottom:-11px">6</span>
+          </div>
+        </div>
+        <div class="bd-card plain" style="margin-top:16px;padding:18px 20px">
+          <div class="bd-cap" style="margin-bottom:10px">Column header &amp; empty column</div>
+          <div class="bd-grid c2 g20">
+            <div>
+              <div class="bcol-head"><span class="bcol-idx">01</span><span class="bcol-title"><span class="sdot todo"></span>To do</span><span class="bcol-count">3</span><span class="bcol-add"><button type="button" class="ibtn sm" title="Add task to To do" aria-label="Add task to To do"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></span></div>
+              <div class="bcol-empty" style="text-align:left;padding:12px 14px">Nothing here with these filters.</div>
+            </div>
+            <div>
+              <div class="bcol-head"><span class="bcol-idx">03</span><span class="bcol-title"><span class="sdot done"></span>Done</span><span class="bcol-count">2</span><span class="bcol-add"><button type="button" class="ibtn sm" title="Add task to Done" aria-label="Add task to Done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></span></div>
+              <div class="bd-p">2px ink-900 rule under each header, numbered 01–03 in mono, count in a paper-200 pill, add button on the right.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bd-card plain" style="padding:18px 22px">
+        <div class="anno-item"><span class="n">1</span><div><div class="at">Priority badge</div><div class="ad">Bars carry urgency: 1 bar Low (neutral), 2 bars Medium (amber), 3 bars High (red). Always paired with the word.</div></div></div><div class="anno-item"><span class="n">2</span><div><div class="at">Due signal</div><div class="ad">Calendar + date when on track. “Due today” turns amber, card gets a 3px amber left edge. Overdue turns red with “Overdue · 3d”. No due date shows nothing.</div></div></div><div class="anno-item"><span class="n">3</span><div><div class="at">Title</div><div class="ad">Geist 15/21, weight 500, ink-900, up to three lines. The whole card opens the task; the title is never a separate button.</div></div></div><div class="anno-item"><span class="n">4</span><div><div class="at">Dashed footer rule</div><div class="ad">A 1px dashed paper-300 rule separates the work from its ownership — a quiet stitch, like a tear line on a ticket.</div></div></div><div class="anno-item"><span class="n">5</span><div><div class="at">Assignee</div><div class="ad">Avatar xs + first name for the current viewer (“You”), or full name for others, or a dashed empty avatar + “Unassigned” in ink-500. First name is enough on cards.</div></div></div><div class="anno-item"><span class="n">6</span><div><div class="at">Task ID</div><div class="ad">Mono 10.5, ink-500, e.g. T-014. Never translated; used in links, activity and Trash.</div></div></div>
+        <div class="ro-note" style="margin-top:12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span><b style="color:var(--ink-900)">Hover:</b> border shifts to paper-400 and the card lifts 1px. <b style="color:var(--ink-900)">Open:</b> 10% darker selected border in persimmon-500 before the drawer slides in.</span></div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">04</span><h2>Card states</h2><span class="note">Same structure, six readings. Done never removes the card from the board — it stays in the Done column, read back in quieter ink.</span></div><div class="bd-grid c3 g16">
+      <div class="state-cell">
+        <div class="lbl">Default<span>T-018</span></div>
+        <article class="card">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio low"><span class="bars"><i></i><i></i><i></i></span>Low</span></span>
+      
+    </div>
+    <div class="card-title">Outline the case study for the Kawi Coffee rebrand</div>
+    
+    <div class="card-foot">
+      <span class="card-person unassigned"><span class="avatar av-un xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="nm">Unassigned</span></span>
+      <span class="card-id">T-018</span>
+    </div>
+  </article>
+      </div><div class="state-cell">
+        <div class="lbl">Overdue<span>T-013</span></div>
+        <article class="card overdue">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></span>
+      <span class="badge overdue">Overdue · 3d</span>
+    </div>
+    <div class="card-title">Draft brand voice guidelines for the studio site</div>
+    
+    <div class="card-foot">
+      <span class="card-person unassigned"><span class="avatar av-un xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="nm">Unassigned</span></span>
+      <span class="card-id">T-013</span>
+    </div>
+  </article>
+      </div><div class="state-cell">
+        <div class="lbl">Due today<span>T-014</span></div>
+        <article class="card today">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></span>
+      <span class="badge today">Due today</span>
+    </div>
+    <div class="card-title">Review homepage wireframes before the client call</div>
+    
+    <div class="card-foot">
+      <span class="card-person"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span class="nm">Dimas Putra</span></span>
+      <span class="card-id">T-014</span>
+    </div>
+  </article>
+      </div><div class="state-cell">
+        <div class="lbl">Done<span>T-011</span></div>
+        <article class="card done">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio low"><span class="bars"><i></i><i></i><i></i></span>Low</span><span class="checkdone"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+      <span class="due"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Fri, 18 Dec</span>
+    </div>
+    <div class="card-title">Set up the shared asset folder for Studio North</div>
+    
+    <div class="card-foot">
+      <span class="card-person"><span class="avatar av-rw xs" title="Raka Wijaya">RW</span><span class="nm">Raka Wijaya</span></span>
+      <span class="card-id">T-011</span>
+    </div>
+  </article>
+      </div><div class="state-cell">
+        <div class="lbl">Selected<span>T-014 · selected</span></div>
+        <article class="card today selected">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></span>
+      <span class="badge today">Due today</span>
+    </div>
+    <div class="card-title">Review homepage wireframes before the client call</div>
+    
+    <div class="card-foot">
+      <span class="card-person"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span class="nm">Dimas Putra</span></span>
+      <span class="card-id">T-014</span>
+    </div>
+  </article>
+      </div><div class="state-cell">
+        <div class="lbl">Compact<span>T-012 · popover / mobile</span></div>
+        <article class="card compact done">
+    <div class="card-top">
+      <span class="lead"><span class="badge prio medium"><span class="bars"><i></i><i></i><i></i></span>Medium</span><span class="checkdone"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+      <span class="due"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Thu, 17 Dec</span>
+    </div>
+    <div class="card-title">Send the revised invoice to the Kawi Coffee team</div>
+    
+    <div class="card-foot">
+      <span class="card-person"><span class="avatar av-th xs" title="Theo Hartanto">TH</span><span class="nm">Theo Hartanto</span></span>
+      <span class="card-id">T-012</span>
+    </div>
+  </article>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">05</span><h2>Navigation</h2><span class="note">Desktop sidebar 244px, tablet rail 72px, mobile bottom bar 72px. The active item is the only paper-on-ink block — plus one persimmon icon.</span></div><div class="bd-grid" style="grid-template-columns:244px 72px 390px minmax(0,1fr);gap:20px;align-items:start">
+      <div style="height:616px"><aside class="sb">
+    <div class="sb-top"><a class="logo " href="#board"><span class="mark">T</span><span class="word">Taskflow</span></a></div>
+    <div class="sb-ws">
+      <div class="kicker">Workspace</div>
+      <div class="name">Studio North</div>
+      <div class="meta">5 members · 8 tasks</div>
+    </div>
+    <div class="sb-group"><div class="sb-label">Workspace</div>
+      <div class="sb-item on" title="Board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg><span class="txt">Board</span></div>
+      <div class="sb-item" title="List"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span class="txt">List</span></div>
+      <div class="sb-item" title="My tasks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="txt">My tasks</span><span class="count">4</span></div>
+    </div>
+    <div class="sb-group"><div class="sb-label">Manage</div>
+      <div class="sb-item" title="Members"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="txt">Members</span></div>
+      <div class="sb-item" title="Trash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span class="txt">Trash</span><span class="count">2</span></div>
+      <div class="sb-item" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg><span class="txt">Settings</span></div>
+    </div>
+    <div class="sb-foot">
+      <div class="sb-lang"><span class="kicker">Language</span><div class="seg dark"><span class="opt on">EN</span><span class="opt">ID</span></div></div>
+      <div class="sb-user">
+        <span class="avatar av-rw sm" title="Raka Wijaya">RW</span>
+        <div><div class="nm">Raka Wijaya</div><div class="rl">Owner</div></div>
+        <button type="button" class="ibtn sm dark out" title="Sign out" aria-label="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+      </div>
+    </div>
+  </aside></div>
+      <div style="height:616px"><aside class="sb rail">
+      <div class="sb-top"><a class="logo " href="#board"><span class="mark">T</span><span class="word">Taskflow</span></a></div>
+      <div class="sb-group"><div class="sb-label">Workspace</div>
+      <div class="sb-item on" title="Board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg><span class="txt">Board</span></div>
+      <div class="sb-item" title="List"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span class="txt">List</span></div>
+      <div class="sb-item" title="My tasks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="txt">My tasks</span><span class="count">4</span></div>
+    </div>
+    <div class="sb-group"><div class="sb-label">Manage</div>
+      <div class="sb-item" title="Members"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="txt">Members</span></div>
+      <div class="sb-item" title="Trash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span class="txt">Trash</span><span class="count">2</span></div>
+      <div class="sb-item" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg><span class="txt">Settings</span></div>
+    </div>
+      <div class="sb-divider"></div>
+      <button type="button" class="ibtn dark sb-expand" title="Expand sidebar" aria-label="Expand sidebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="sb-foot">
+        <button type="button" class="ibtn dark" title="Language: English" aria-label="Language: English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></button>
+        <div class="sb-user"><span class="avatar av-rw sm" title="Raka Wijaya">RW</span><div class="meta"><div class="nm">Raka Wijaya</div></div><button type="button" class="ibtn sm dark" title="Sign out" aria-label="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
+      </div>
+    </aside></div>
+      <div class="bd-stack">
+        <div style="position:relative;height:128px;border-radius:16px;overflow:hidden;border:1px solid var(--paper-300);background:var(--paper-100)"><span class="fab" style="bottom:84px;right:16px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><nav class="bnav" style="height:72px"><span class="bnav-item on"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg></span><span>Board</span></span><span class="bnav-item"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span>My tasks</span></span><span class="bnav-item"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Members</span></span><span class="bnav-item"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span><span>Trash</span></span></nav></div>
+        <div class="bd-card" style="padding:16px">
+          <div class="bd-cap">Member sidebar</div>
+          <p class="bd-p" style="margin-top:6px">Members get the same sidebar without Trash. If they open <code class="code">/trash</code> directly, the app answers with a forbidden card and a link back to the board — the owner-only check is enforced again in the database.</p>
+        </div>
+        <div class="bd-card" style="padding:16px">
+          <div class="bd-cap">Mobile bottom bar</div>
+          <p class="bd-p" style="margin-top:6px">Board · My tasks · Members · Trash (owner) or Settings (member). The FAB sits 86px from the bottom, above the bar.</p>
+        </div>
+      </div>
+      <div class="bd-card plain" style="padding:16px 20px">
+        <div class="anno-item"><div><div class="at">Active item</div><div class="ad">Paper-50 fill, ink-900 label, persimmon-600 icon. Counts switch from translucent white to paper-200 with ink-700 text.</div></div></div><div class="anno-item"><div><div class="at">Workspace block</div><div class="ad">Name in Fraunces 19, meta in mono 10.5 (5 members · 8 tasks). Tapping it does nothing in the MVP — renaming lives in Settings.</div></div></div><div class="anno-item"><div><div class="at">Groups</div><div class="ad">Workspace (Board, List, My tasks) and Manage (Members, Trash, Settings) for owners; Team (Members, Settings) for members. Labels in mono 10 uppercase.</div></div></div><div class="anno-item"><div><div class="at">Language switch</div><div class="ad">EN / ID segmented control pinned above the user block, saved to the profile and mirrored to localStorage.</div></div></div><div class="anno-item"><div><div class="at">User block</div><div class="ad">Avatar + name + role label, with a 36px sign-out icon button on the right.</div></div></div><div class="anno-item"><div><div class="at">Icon rail (tablet)</div><div class="ad">Same items as 44px square targets, count badges pinned to the corner, expand chevron below the divider.</div></div></div><div class="anno-item"><div><div class="at">Mobile bar</div><div class="ad">Four destinations, active pill behind the icon (persimmon-100 / persimmon-700). Labels never truncate.</div></div></div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">06</span><h2>List rows</h2><span class="note">The list view reuses the same badges and avatars. Columns: Task (title + ID + creator), Status, Priority, Assignee, Due date, actions. Rows are 60px.</span></div><div><div class="table">
+    <div class="trow head list-grid"><div>Tasks</div><div>Status</div><div>Priority</div><div>Assignee</div><div>Due date</div><div></div></div>
+    <div class="trow item list-grid">
+        <div style="min-width:0">
+          <div class="t-title">Draft brand voice guidelines for the studio site</div>
+          <div class="t-sub">T-013<span class="dot-sep"></span>Created by Raka Wijaya</div>
+        </div>
+        <div><span class="badge todo"><span class="dot"></span>To do</span></div>
+        <div><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></div>
+        <div class="t-person unassigned"><span class="avatar av-un xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="truncate">Unassigned</span></div>
+        <div><span class="badge overdue">Overdue · 3d</span></div>
+        <div><button type="button" class="ibtn sm" title="Task actions" aria-label="Task actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+      </div><div class="trow item list-grid">
+        <div style="min-width:0">
+          <div class="t-title">Review homepage wireframes before the client call</div>
+          <div class="t-sub">T-014<span class="dot-sep"></span>Created by Raka Wijaya</div>
+        </div>
+        <div><span class="badge progress"><span class="dot"></span>In progress</span></div>
+        <div><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></div>
+        <div class="t-person"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span class="truncate">Dimas Putra</span></div>
+        <div><span class="badge today">Due today</span></div>
+        <div><button type="button" class="ibtn sm" title="Task actions" aria-label="Task actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+      </div>
+  </div>
+  <div class="table-foot">
+    <span class="kicker">Showing 8 of 8 active tasks</span>
+    <div class="pager">
+      <span class="meta"><span class="live-dot"></span>Updated just now</span>
+      <button type="button" class="btn secondary sm"><span>Load more</span></button>
+    </div>
+  </div></div></section>
+  
+  </div>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>

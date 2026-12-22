@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>C-03 · Overlays, feedback &amp; states</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C7441D'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='600' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/components.css">
+<link rel="stylesheet" href="../../kit/screens.css">
+<link rel="stylesheet" href="../../kit/boards.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f5f1e8; }
+  body { width: fit-content; min-width: 100%; }
+  .frame { margin: 0; }
+</style>
+</head>
+<body data-frame-id="C-03">
+<div class="frame bd" data-screen="C-03" data-title="C-03 · Overlays, feedback &amp; states">
+    <header class="bd-mast">
+      <div>
+        <div class="k">01 — Components · Overlays & feedback</div>
+        <h1>Drawers, dialogs, toasts — and the <em>quiet</em> states.</h1>
+        <p class="lede">Everything that floats above the board, how it behaves, and the feedback patterns that keep people oriented: banners, lock notes, skeletons, empty and error tiles, mobile sheets and motion timings.</p>
+      </div>
+      <div class="bd-meta">
+        <div class="idx">C <span>—</span> 03</div>
+        <div class="rule"></div>
+        <div class="who">Taskflow · Editorial Desk</div>
+        <div class="who">01 — Components</div>
+      </div>
+    </header>
+    
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">01</span><h2>Task drawer</h2><span class="note">560px wide on desktop, 480px on tablet, full-screen view on mobile. Header stays pinned, the body scrolls, the footer sticks.</span></div><div class="bd-split wide-left g20">
+      <div class="mini-drawer"><div class="drawer"><div class="drawer-head">
+    <span class="kicker" style="color:var(--ink-500)">Task · T-014</span>
+    <span class="badge progress"><span class="dot"></span>In progress</span>
+    <span class="spacer"></span>
+    <button type="button" class="ibtn sm" title="Copy task link" aria-label="Copy task link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <button type="button" class="ibtn" title="Close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div><div class="drawer-body">
+      <div class="d-title-input">Review homepage wireframes before the client call</div>
+      <div class="meta-grid">
+        <div class="field"><div class="label">Status</div><div class="select"><span class="val"><span class="badge progress"><span class="dot"></span>In progress</span></span><span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
+        <div class="field"><div class="label">Priority</div><div class="select"><span class="val"><span class="badge prio high"><span class="bars"><i></i><i></i><i></i></span>High</span></span><span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
+        <div class="field"><div class="label">Assignee</div><div class="select"><span class="val"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span>Dimas Putra</span></span><span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
+        <div class="field"><div class="label">Due date</div><div class="input"><span class="lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><span class="val">Tue, 22 Dec</span><span class="badge today">Today</span><span class="trail"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
+      </div>
+      <div class="field"><div class="label"><span>Description</span><span class="opt">Optional</span></div><div class="textarea d-desc-edit">Check the new hero, pricing table, and contact flow against Raka's notes from Thursday. Leave comments in Figma before the 14:00 call with Kawi Coffee.</div></div>
+      <div>
+        <div class="sec-head"><span class="sec-title">Activity <span class="kicker">· 5 entries</span></span><span class="mono-xs c3">Newest first</span></div>
+        <div class="log"><div class="log-item"><span class="log-ic "><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><div><div class="log-txt"><b>Dimas Putra</b> changed the due date from <b>Mon, 21 Dec</b> to <b>Tue, 22 Dec</b></div><div class="log-when">Yesterday · 16:43</div></div></div><div class="log-item"><span class="log-ic blue"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg></span><div><div class="log-txt"><b>Dimas Putra</b> moved this task from <b>To do</b> to <b>In progress</b></div><div class="log-when">Yesterday · 16:42</div></div></div><div class="log-item"><span class="log-ic "><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span><div><div class="log-txt"><b>Raka Wijaya</b> set the priority to <b>High</b></div><div class="log-when">20 Dec · 09:15</div></div></div><div class="log-item"><span class="log-ic accent"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><div class="log-txt"><b>Raka Wijaya</b> assigned this task to <b>Dimas Putra</b></div><div class="log-when">20 Dec · 09:14</div></div></div><div class="log-item"><span class="log-ic green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><div><div class="log-txt"><b>Raka Wijaya</b> created this task</div><div class="log-when">20 Dec · 09:12</div></div></div></div>
+        
+      </div></div><div class="drawer-foot">
+        <button type="button" class="btn danger-soft"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>Move to Trash</span></button>
+        <div class="actions"><button type="button" class="btn ghost"><span>Discard</span></button><button type="button" class="btn primary"><span>Save changes</span></button></div>
+      </div></div></div>
+      <div class="bd-stack">
+        <div class="bd-card plain" style="padding:16px 20px">
+          <div class="anno-item"><span class="n">1</span><div><div class="at">Header · 64px</div><div class="ad">Mono kicker “Task · T-014”, live status badge, copy-link icon and close button. On mobile it becomes a 56px bar with a back chevron.</div></div></div><div class="anno-item"><span class="n">2</span><div><div class="at">Title field</div><div class="ad">Fraunces 25/31 inside a white input with a 12px radius. It is an editable field with a visible border — not a heading — so people know they can type.</div></div></div><div class="anno-item"><span class="n">3</span><div><div class="at">Meta grid · 2 × 2</div><div class="ad">Status, Priority, Assignee, Due date. Each is a 40px select; the assignee lock and the due-date “Today / Overdue” badge sit inside the field.</div></div></div><div class="anno-item"><span class="n">4</span><div><div class="at">Description</div><div class="ad">Optional textarea, 86px tall, 15/22. Empty state shows “Add context a teammate will need”.</div></div></div><div class="anno-item"><span class="n">5</span><div><div class="at">Activity log</div><div class="ad">Newest first. Icon bubble per action type (created, assigned, priority, moved, due date) with actor names in ink-900 and mono timestamps. “Show older entries” appears past five.</div></div></div><div class="anno-item"><span class="n">6</span><div><div class="at">Sticky footer</div><div class="ad">Owner / creator: red-soft “Move to Trash” on the left; Discard + Save changes on the right. Assignee: creator credit instead of Trash. Read-only: no footer actions at all, just the explanation note.</div></div></div>
+        </div>
+        <div class="bd-grid c3 g12">
+          <div class="bd-card" style="padding:14px"><div class="bd-cap" style="color:var(--persimmon-700)">Owner · creator</div><div class="bd-h3" style="margin-top:6px">Full control</div><p class="bd-p" style="margin-top:5px">Every field editable, assignee changeable, Move to Trash available.</p></div>
+          <div class="bd-card" style="padding:14px"><div class="bd-cap" style="color:var(--persimmon-700)">Assignee</div><div class="bd-h3" style="margin-top:6px">Edit, keep owner</div><p class="bd-p" style="margin-top:5px">Edits status, priority, due date, title and description. Assignee is locked; no Trash button. Footer credits the creator.</p></div>
+          <div class="bd-card" style="padding:14px"><div class="bd-cap" style="color:var(--persimmon-700)">Other member</div><div class="bd-h3" style="margin-top:6px">Read-only</div><p class="bd-p" style="margin-top:5px">Facts grid instead of inputs, plain description, full activity log, and a note explaining who can edit. No Save or Trash.</p></div>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">02</span><h2>Dialogs</h2><span class="note">Centered over a 62% ink scrim, 460–600px wide. Destructive dialogs name the object, state the consequence, and put the verb on the button.</span></div><div class="bd-grid c3 g16">
+      <div>
+        <div class="bd-cap" style="margin-bottom:8px">Confirm · move to Trash</div>
+        <div class="spec-box tint" style="position:relative;height:392px;padding:0;overflow:hidden">
+          <div class="dialog-wrap"><div class="dialog" style="width:440px;padding:24px 24px 20px">
+    <div class="dialog-icon "><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></div>
+    <div class="kicker">Delete task</div>
+    <h3 class="dialog-title" style="margin-top:6px">Move this task to Trash?</h3>
+    <div class="dialog-body"><b>“Review homepage wireframes before the client call”</b> will disappear from the board for everyone in Studio North. You can restore it from Trash at any time.</div>
+    <div class="dialog-foot"><button type="button" class="btn secondary"><span>Cancel</span></button><button type="button" class="btn danger"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>Move to Trash</span></button></div>
+  </div></div>
+        </div>
+      </div>
+      <div>
+        <div class="bd-cap" style="margin-bottom:8px">Confirm · permanent delete</div>
+        <div class="spec-box tint" style="position:relative;height:392px;padding:0;overflow:hidden">
+          <div class="dialog-wrap"><div class="dialog" style="width:440px;padding:24px 24px 20px">
+    <div class="dialog-icon "><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+    <div class="kicker">Permanent delete</div>
+    <h3 class="dialog-title" style="margin-top:6px">Delete permanently?</h3>
+    <div class="dialog-body">This will permanently delete <b>“Book the studio for the quarterly planning offsite”</b> and its entire activity history. <b>This can't be undone.</b></div>
+    <div class="dialog-foot"><button type="button" class="btn secondary"><span>Cancel</span></button><button type="button" class="btn danger"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span>Delete permanently</span></button></div>
+  </div></div>
+        </div>
+      </div>
+      <div>
+        <div class="bd-cap" style="margin-bottom:8px">Invite teammate · owner only</div>
+        <div class="spec-box tint" style="position:relative;height:392px;padding:0;overflow:hidden">
+          <div class="dialog-wrap"><div class="dialog" style="width:430px;padding:22px 22px 18px">
+            <div class="flex items-start justify-between gap-4"><div class="dialog-icon accent" style="margin-bottom:0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><button type="button" class="ibtn" title="Close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+            <div class="kicker" style="margin-top:14px">Members</div>
+            <h3 class="dialog-title" style="margin-top:6px">Invite a teammate</h3>
+            <div class="dialog-body">We'll email them a single-use link to join Studio North. It expires in 7 days and only works with the address you enter.</div>
+            <div class="field" style="margin-top:14px"><div class="label">Email address</div><div class="input focus"><span class="lead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="val">nina@studionorth.co</span></div></div>
+            <div class="dialog-foot" style="margin-top:16px"><button type="button" class="btn secondary"><span>Cancel</span></button><button type="button" class="btn primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>Send invitation</span></button></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bd-grid c4 g12" style="margin-top:14px">
+      <div class="bd-card" style="padding:13px 14px"><div class="bd-h3" style="font-size:13.5px">Title is a question</div><p class="bd-p" style="margin-top:4px">“Move this task to Trash?” · “Delete permanently?” A question makes the decision explicit.</p></div><div class="bd-card" style="padding:13px 14px"><div class="bd-h3" style="font-size:13.5px">Consequence in plain words</div><p class="bd-p" style="margin-top:4px">Say who is affected and whether it can be undone. Never “Are you sure?”.</p></div><div class="bd-card" style="padding:13px 14px"><div class="bd-h3" style="font-size:13.5px">Verb on the button</div><p class="bd-p" style="margin-top:4px">“Move to Trash”, “Delete permanently”, “Send invitation” — not “OK” or “Yes”.</p></div><div class="bd-card" style="padding:13px 14px"><div class="bd-h3" style="font-size:13.5px">Cancel is the quiet option</div><p class="bd-p" style="margin-top:4px">Secondary style, left of the action; Esc and scrim click also cancel. Focus starts on Cancel for destructive dialogs.</p></div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">03</span><h2>Menus, popovers &amp; toasts</h2><span class="note">Light surfaces that float: paper-50 fill, shadow-pop, 12–16px radius. Toasts sit bottom-center on desktop, bottom above the nav on mobile, and dismiss after 5 seconds.</span></div><div class="bd-split g20">
+      <div class="bd-card plain" style="padding:20px 22px">
+        <div class="bd-cap" style="margin-bottom:12px">Quick add popover · 404px</div>
+        <div style="position:relative;height:292px">
+          <div class="popover qa-pop" style="left:0;top:0">
+            <div class="kicker" style="color:var(--persimmon-700)">Quick add</div>
+            <h3 class="display t-d5" style="margin:4px 0 10px">Add a task</h3>
+            <div class="field">
+              <div class="label">Title</div>
+              <div class="input focus"><span class="val">Print the new business cards for the studio</span></div>
+              <div class="helper">Keep it short. Everyone in Studio North will see it right away.</div>
+            </div>
+            <div class="qa-selects" style="margin-top:10px">
+              <div class="select"><span class="val"><span class="badge todo"><span class="dot"></span>To do</span></span><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+              <div class="select"><span class="val"><span class="badge prio medium"><span class="bars"><i></i><i></i><i></i></span>Medium</span></span><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+              <div class="select"><span class="val"><span class="avatar av-un xs"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Unassigned</span></span><span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+            </div>
+            <div class="flex items-center justify-between" style="margin-top:12px">
+              <span class="kicker" style="letter-spacing:.06em">Press ↵ to add</span>
+              <div class="flex items-center gap-2"><button type="button" class="btn ghost sm"><span>Cancel</span></button><button type="button" class="btn primary sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Add task</span></button></div>
+            </div>
+          </div>
+        </div>
+        <p class="bd-p">Opens from “New task” (desktop) with the title focused. Enter creates; Shift+Enter is ignored; Esc closes. On mobile it becomes the quick add sheet with 46px fields.</p>
+      </div>
+      <div class="bd-stack">
+        <div class="bd-card plain" style="padding:18px 20px">
+          <div class="bd-cap" style="margin-bottom:12px">Toasts</div>
+          <div class="bd-stack" style="gap:10px">
+            <div class="toast" style="position:relative;max-width:430px;min-width:0;width:100%">
+    <span class="tic "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="tx"><b>Task created.</b> <span class="tx2">T-019 was added to To do.</span></span><span class="ta">View</span>
+  </div>
+            <div class="toast" style="position:relative;max-width:430px;min-width:0;width:100%">
+    <span class="tic info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span><span class="tx"><b>Moved to Trash.</b> <span class="tx2">“Review homepage wireframes…”</span></span><span class="ta">Undo</span>
+  </div>
+            <div class="toast" style="position:relative;max-width:430px;min-width:0;width:100%">
+    <span class="tic danger"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>Couldn't save changes.</b> <span class="tx2">Check your connection and try again.</span></span><span class="ta">Retry</span>
+  </div>
+          </div>
+        </div>
+        <div class="bd-card" style="padding:16px 18px">
+          <div class="bd-cap">Toasts rules</div>
+          <ul class="bd-p" style="margin:8px 0 0;padding-left:18px;line-height:23px">
+            <li>One line: what happened + the object. Optional single action (“Undo”, “View”, “Retry”).</li>
+            <li>ink-950 surface, paper-50 text, persimmon-400 for the action.</li>
+            <li>Never used for form validation — errors stay beside the field.</li>
+          </ul>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">04</span><h2>Banners, states &amp; feedback</h2><span class="note">Every list has four honest states: loading (skeleton), empty, filtered-empty, and error. Banners appear at the top of the content they describe.</span></div><div class="bd-grid c4 g16">
+      <div class="bd-card plain">
+        <div class="bd-cap" style="margin-bottom:10px">Banners</div>
+        <div class="bd-stack" style="gap:8px">
+          <div class="banner warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Only the owner can view Trash.</div>
+          <div class="banner danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>You don't have permission to edit this task.</div>
+          <div class="banner info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Realtime reconnects automatically.</div>
+          <div class="banner success"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Invitation sent to nina@studionorth.co.</div>
+        </div>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap" style="margin-bottom:10px">Read-only &amp; locked</div>
+        <div class="bd-stack" style="gap:10px">
+          <div class="ro-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span><b style="color:var(--ink-900)">Read-only for you.</b> Only the owner, the task's creator, or its assignee can change it.</span></div>
+          <div class="d-assignee-lock"><span class="avatar av-dp xs" title="Dimas Putra">DP</span><span>Dimas Putra</span><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+          <div class="helper">Only the owner or creator can change the assignee.</div>
+          <div class="field"><div class="label">Email</div><div class="input locked"><span class="val">maya@studionorth.co</span><span class="trail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div></div>
+        </div>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap" style="margin-bottom:10px">Loading skeleton</div>
+        <div class="sk-card" style="box-shadow:none">
+          <div class="flex items-center justify-between"><span class="sk" style="width:72px;height:22px;border-radius:999px"></span><span class="sk" style="width:58px;height:14px"></span></div>
+          <div class="sk" style="height:12px;width:86%;margin-top:14px"></div>
+          <div class="sk" style="height:12px;width:58%;margin-top:8px"></div>
+          <div class="flex items-center justify-between" style="margin-top:16px;padding-top:10px;border-top:1px dashed var(--paper-200)"><span class="flex items-center gap-2"><span class="sk" style="width:22px;height:22px;border-radius:999px"></span><span class="sk" style="width:78px;height:10px"></span></span><span class="sk" style="width:34px;height:10px"></span></div>
+        </div>
+        <div class="bd-row" style="margin-top:12px;gap:8px"><span class="spinner" style="width:13px;height:13px;color:var(--ink-500);border-width:1.5px"></span><span class="mono-s" style="color:var(--ink-500)">Loading tasks…</span></div>
+        <p class="bd-p" style="margin-top:10px">Skeletons mirror the card layout. Never show a spinner on an empty canvas.</p>
+      </div>
+      <div class="bd-card plain">
+        <div class="bd-cap" style="margin-bottom:10px">Empty / error tiles</div>
+        <div class="flex flex-col items-center" style="text-align:center;padding:12px 6px 8px">
+          <span class="tile accent lg" style="border-radius:16px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+          <div class="kicker" style="margin-top:12px">A fresh workspace</div>
+          <div class="display t-d5" style="margin-top:6px;font-size:19px;line-height:24px">A clear desk. Let's put the first task on it.</div>
+          <div style="margin-top:12px"><button type="button" class="btn primary sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Create your first task</span></button></div>
+        </div>
+        <div class="divider" style="margin:14px 0"></div>
+        <div class="flex flex-col items-center" style="text-align:center;padding:8px 6px 4px">
+          <span class="tile danger" style="width:44px;height:44px;border-radius:14px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          <div class="h2" style="margin-top:10px">We couldn't load your board.</div>
+          <p class="bd-p" style="margin-top:5px">Your tasks are safe. Check your connection and try again.</p>
+          <div style="margin-top:10px"><button type="button" class="btn primary sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Try again</span></button></div>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">05</span><h2>Mobile sheets</h2><span class="note">Below 768px, pickers and quick add rise from the bottom as 22px-radius sheets over a scrim. Grab handle 38×4, title in Fraunces 24, options 44px.</span></div><div class="bd-grid c3 g20">
+      <div class="bd-card tint" style="position:relative;height:390px;padding:0;overflow:hidden;border-radius:16px">
+        <div class="scrim" style="background:rgba(21,19,16,.48);border-radius:16px"></div>
+        <div class="sheet" style="border-radius:22px 22px 16px 16px;padding:10px 18px 18px">
+          <div class="sheet-handle"></div>
+          <h3 class="m-sheet-title">New task</h3>
+          <p class="bd-p" style="margin-top:4px">Capture it now. You can add details later.</p>
+          <div class="field" style="margin-top:12px"><div class="m-label-float">Title</div><div class="input m-input-48 focus"><span class="val">Print the new business cards</span></div></div>
+          <div class="m-chip-row" style="margin-top:10px"><span class="m-chip"><span class="badge todo"><span class="dot"></span>To do</span></span><span class="m-chip"><span class="badge prio medium"><span class="bars"><i></i><i></i><i></i></span>Medium</span></span><span class="m-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Unassigned</span></div>
+          <div style="margin-top:12px"><button type="button" class="btn primary lg block"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Add task</span></button></div>
+        </div>
+      </div>
+      <div class="bd-card tint" style="position:relative;height:390px;padding:0;overflow:hidden;border-radius:16px">
+        <div class="scrim" style="background:rgba(21,19,16,.48);border-radius:16px"></div>
+        <div class="sheet" style="border-radius:22px 22px 16px 16px;padding:10px 18px 18px">
+          <div class="sheet-handle"></div>
+          <h3 class="m-sheet-title">Status</h3>
+          <div style="margin-top:10px">
+            <div class="sheet-opt"><span class="sdot todo"></span><div><div class="ot">To do</div><div class="os">Not started yet</div></div></div>
+            <div class="sheet-opt on"><span class="sdot progress"></span><div><div class="ot">In progress</div><div class="os">Someone is working on it</div></div><span class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+            <div class="sheet-opt"><span class="sdot done"></span><div><div class="ot">Done</div><div class="os">Work is complete</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bd-card tint" style="position:relative;height:390px;padding:0;overflow:hidden;border-radius:16px">
+        <div class="scrim" style="background:rgba(21,19,16,.48);border-radius:16px"></div>
+        <div class="sheet" style="border-radius:22px 22px 16px 16px;padding:10px 18px 18px">
+          <div class="sheet-handle"></div>
+          <h3 class="m-sheet-title">Filters</h3>
+          <div class="m-section-label">Quick filters</div>
+          <div class="m-chip-row"><span class="m-chip on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Assigned to me</span><span class="m-chip">Created by me</span><span class="m-chip on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>Overdue</span><span class="m-chip">Due today</span></div>
+          <div class="m-section-label">Priority</div>
+          <div class="m-chip-row"><span class="m-chip on">High</span><span class="m-chip">Medium</span><span class="m-chip">Low</span></div>
+          <div class="flex items-center justify-between" style="margin-top:16px"><span class="btn ghost sm">Clear all</span><button type="button" class="btn primary sm"><span>Show 3 tasks</span></button></div>
+        </div>
+      </div>
+    </div></section>
+
+  <section class="bd-sec"><div class="bd-sec-head"><span class="no">06</span><h2>Motion</h2><span class="note">Fast, linear-feeling ease-out. Nothing bounces, nothing loops. Animation only explains where a surface came from.</span></div><div class="bd-grid c4 g12">
+      <div class="bd-card" style="padding:14px 16px"><div class="display t-d4" style="font-size:24px;line-height:28px">120ms</div><div class="bd-h3" style="margin-top:6px;font-size:13.5px">Colour &amp; opacity</div><p class="bd-p" style="margin-top:4px">Button hover, chip toggle, focus ring. cubic-bezier(0.2, 0, 0, 1)</p></div><div class="bd-card" style="padding:14px 16px"><div class="display t-d4" style="font-size:24px;line-height:28px">160ms</div><div class="bd-h3" style="margin-top:6px;font-size:13.5px">Menus &amp; popovers</div><p class="bd-p" style="margin-top:4px">Fade + 4px rise from the anchor edge.</p></div><div class="bd-card" style="padding:14px 16px"><div class="display t-d4" style="font-size:24px;line-height:28px">220ms</div><div class="bd-h3" style="margin-top:6px;font-size:13.5px">Drawer &amp; sheets</div><p class="bd-p" style="margin-top:4px">Slide from the right (desktop) or bottom (mobile), 8px fade on the scrim.</p></div><div class="bd-card" style="padding:14px 16px"><div class="display t-d4" style="font-size:24px;line-height:28px">280ms</div><div class="bd-h3" style="margin-top:6px;font-size:13.5px">Dialogs</div><p class="bd-p" style="margin-top:4px">Fade + 0.98 → 1 scale. Exit at 160ms. Reduced motion: fade only, no travel.</p></div>
+    </div></section>
+  
+  </div>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>
