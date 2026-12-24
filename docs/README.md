@@ -1,6 +1,6 @@
 # Dokumentasi Taskflow
 
-Status proyek: **Tahap 0–9 selesai di lokal** (dokumen, desain, fondasi, auth/workspace, member & undangan, task core + activity, board/list, Trash + realtime, bilingual + PWA, testing/hardening/runbook deploy). **Go-live production belum** — menunggu kredensial/akses pemilik untuk Supabase production, Vercel, Resend/SMTP, dan UAT. Catatan pelaksanaan: [roadmap.md](./roadmap.md) bagian 8; panduan test: [testing.md](./testing.md); runbook deploy: [deployment.md](./deployment.md); checklist UAT: [uat-checklist.md](./uat-checklist.md).
+Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.md](./testing.md) · checklist UAT: [uat-checklist.md](./uat-checklist.md) · catatan implementasi: [roadmap.md](./roadmap.md) bagian 8.
 
 ## Daftar Dokumen
 
@@ -11,13 +11,12 @@ Status proyek: **Tahap 0–9 selesai di lokal** (dokumen, desain, fondasi, auth/
 | [data-model.md](./data-model.md) | ERD, tabel, constraint, index, RLS, katalog RPC, bentuk activity log, alur data penting |
 | [architecture.md](./architecture.md) | Stack, struktur folder, auth, undangan, otorisasi berlapis, data/realtime, i18n, PWA, keamanan, deployment, testing, ADR, risiko teknis |
 | [roadmap.md](./roadmap.md) | Milestone, 10 tahap implementasi (0–9), detail Tahap 1 Figma, Definition of Done, backlog Fase 2 |
-| [testing.md](./testing.md) | Strategi test aktual: unit Vitest, `db:check` (173 cek), E2E Playwright (10 test), matriks PERM-01..40, performa 2.000 task, review keamanan & batasan |
-| [deployment.md](./deployment.md) | Runbook production: env vars, Supabase production, Resend/SMTP, Vercel, smoke test, backup/rollback, monitoring, rate limiting, status item yang menunggu kredensial |
-| [uat-checklist.md](./uat-checklist.md) | Checklist UAT 26 skenario + sign-off untuk pengguna/pemilik produk (belum dijalankan) |
-| [handover.md](./handover.md) | Serah-terima kondisi proyek per 24 Des 2026: status, env/rahasia, perintah verifikasi, sisa pekerjaan deploy, keputusan teknis penting, peta file |
+| [testing.md](./testing.md) | Strategi test: unit Vitest, `db:check` (173 cek), E2E Playwright, matriks PERM-01..40, performa 2.000 task, review keamanan & batasan |
+| [deployment.md](./deployment.md) | Runbook production: env vars, Supabase production, Resend/SMTP, Vercel, smoke test, backup/rollback, monitoring, rate limiting |
+| [uat-checklist.md](./uat-checklist.md) | Checklist UAT 26 skenario + sign-off untuk pengguna/pemilik produk |
 | [skill-plan.md](./skill-plan.md) | Rencana riset skill bertahap, guardrail anti-AI-slop, aturan hemat token, log riset |
-| [design/README.md](./design/README.md) | Handoff desain Tahap 1 (Editorial Desk): token, komponen, layar, responsif/i18n/izin, peta Figma |
-| [skill-evals/](./skill-evals/) | Laporan evaluasi kandidat skill eksternal (`TF-SKILL-20261222-001..003`); belum ada yang diinstal |
+| [design/README.md](./design/README.md) | Handoff desain (Editorial Desk): token, komponen, layar, responsif/i18n/izin, peta Figma |
+| [skill-evals/](./skill-evals/) | Laporan evaluasi kandidat skill eksternal (`TF-SKILL-20261222-001..003`) |
 | [../AGENTS.md](../AGENTS.md) | Panduan singkat untuk agent yang bekerja di repo ini |
 
 ## Urutan Membaca

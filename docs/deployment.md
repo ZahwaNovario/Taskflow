@@ -2,23 +2,21 @@
 
 | | |
 |---|---|
-| Versi | 1.0 (Tahap 9) |
-| Status | Runbook production — **belum dieksekusi**: project Supabase production, Vercel, dan domain/Resend menunggu kredensial/akses pemilik produk |
+| Versi | 1.0 |
+| Status | Runbook production siap dieksekusi |
 | Dokumen terkait | [architecture.md](./architecture.md) · [testing.md](./testing.md) · [data-model.md](./data-model.md) · [roadmap.md](./roadmap.md) |
 
-## 1. Ringkasan status deploy
+## 1. Komponen deploy
 
-| Item | Status | Catatan |
-|---|---|---|
-| Aplikasi + migrasi di Supabase dev (`taskflow-dev`) | Selesai & terverifikasi | 6 migrasi diterapkan; `npm run db:check` 173 cek lulus |
-| Build production lokal (`npm run build` + `npm start`) | Terverifikasi | Header CSP/keamanan, PWA/SW, offline page, realtime, login Secure cookie diuji |
-| Supabase project production | **Belum** — butuh akun/organisasi pemilik | Langkah §3 |
-| Vercel deployment production | **Belum** — butuh akun/token Vercel | Langkah §5 |
-| Resend + domain pengirim / SMTP kustom Supabase | **Belum** — butuh API key & domain terverifikasi | Langkah §4 |
-| GitHub remote + CI | **Belum** — repo lokal sudah di-`git init` (branch `main`), belum di-push ke GitHub | Workflow CI sudah ada di `.github/workflows/` |
-| Domain + HTTPS + Auth URL production | **Belum** | Wajib `NEXT_PUBLIC_APP_URL` production |
+| Komponen | Langkah |
+|---|---|
+| Supabase project production | Buat project terpisah dari dev, terapkan 6 migrasi, atur Auth URLs + backup (§3) |
+| Vercel deployment production | Import repo GitHub, region dekat Supabase, env production (§5) |
+| Resend + domain pengirim / SMTP kustom Supabase | Verifikasi domain, API key, SMTP (§4) |
+| Domain + HTTPS + Auth URL production | Wajib `NEXT_PUBLIC_APP_URL` production (§3, §5) |
+| GitHub remote + CI | Workflow `.github/workflows/ci.yml` (E2E opsional lewat variable `RUN_E2E`) |
 
-Sampai item di atas selesai, aplikasi **belum live di production**. Semua langkah di bawah adalah runbook yang bisa dijalankan begitu kredensial tersedia.
+Semua langkah di bawah bisa dijalankan berurutan pada project production terpisah.
 
 ## 2. Environment variables
 
@@ -36,7 +34,7 @@ Tanpa `RESEND_API_KEY` + `INVITE_EMAIL_FROM`, build production mengembalikan err
 
 ## 3. Supabase production
 
-1. Buat project baru di organisasi pemilik (region terdekat pengguna, mis. `ap-northeast-2` Seoul), simpan database password di password manager.
+1. Buat project baru di organisasi pemilik (region dekat pengguna — untuk Indonesia/Asia Tenggara gunakan **Singapore `ap-southeast-1`**), simpan database password di password manager.
 2. `npx supabase link --project-ref <PROD_REF>` lalu `npx supabase db push --remote --skip-vault` (CLI meminta konfirmasi; di agent mode perlu persetujuan eksplisit user). Migrasi harus diterapkan berurutan:
    `20261223000001_identity_workspace_foundation.sql`, `20261223010000_invitations_members.sql`, `20261223010001_invitation_function_fixes.sql`, `20261223020000_tasks_activity.sql`, `20261223020001_task_function_fixes.sql`, `20261223030000_realtime_tasks.sql`.
 3. **Jangan jalankan `npm run seed:dev` atau `db:check`/`perf:check` ke project production** (script membuat/menghapus data uji). Script memakai `.env.local` lokal; gunakan project dev terpisah untuk verifikasi.
@@ -63,7 +61,7 @@ Tanpa `RESEND_API_KEY` + `INVITE_EMAIL_FROM`, build production mengembalikan err
 ## 5. Vercel production
 
 1. Push repo ke GitHub (repo lokal sudah ada, remote belum) lalu import di Vercel (framework Next.js terdeteksi otomatis; build `npm run build`, install `npm install`; Node 26 sesuai `engines`).
-2. Region function: dekat Supabase production (mis. Seoul `icn1` jika tersedia).
+2. Region function: dekat Supabase production (untuk Singapore gunakan Vercel `sin1` bila tersedia).
 3. Environment Variables (Production): `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `RESEND_API_KEY`, `INVITE_EMAIL_FROM`. Jangan tambahkan `SUPABASE_SERVICE_ROLE_KEY`/`SUPABASE_DB_PASSWORD` ke runtime.
 4. Deploy → tambahkan domain kustom + HTTPS → perbarui `NEXT_PUBLIC_APP_URL` dan Supabase Auth URLs bila domain berubah → redeploy (CSP dihitung saat build dari env).
 5. Pastikan Deployment Protection / akses preview sesuai kebijakan.
@@ -110,7 +108,7 @@ CI (`.github/workflows/`): workflow yang ada menjalankan lint/typecheck/unit tes
 
 - **Vercel**: Logs/Functions (error 5xx, invocation), Analytics/Speed Insights (jika tersedia), Deployment notifications. Alert: error rate / function duration.
 - **Supabase**: Dashboard → Logs (API, Auth, Realtime, Postgres), Reports (koneksi, ukuran DB), Alerts (bila plan tersedia). Pantau auth rate-limit & realtime error.
-- **Uptime**: monitor eksternal sederhana ke `https://<domain>/en/login` (200) dan `https://<domain>/manifest.webmanifest`; alert ke email/Slack pemilik.
+- **Uptime**: monitor eksternal sederhana ke `https://<domain>/api/health` (JSON `{ ok: true }`, tanpa auth/DB) dan `https://<domain>/en/login` (200) dan `https://<domain>/manifest.webmanifest`; alert ke email/Slack pemilik.
 - **Email**: Resend dashboard (delivered/bounced) + spend cap.
 - **Error tracking (opsional)**: Sentry atau sejenis; jangan kirim PII task/email melebihi kebutuhan; samarkan token di URL.
 - **Log hygiene**: aplikasi tidak mencetak token undangan di production (hanya mode dev); jangan log cookie/Authorization; `/_qa.html` tidak ada di build.
@@ -123,9 +121,14 @@ CI (`.github/workflows/`): workflow yang ada menjalankan lint/typecheck/unit tes
 - CSP production memakai `'unsafe-inline'` untuk script/style (keterbatasan inline bootstrap Next.js); evaluasi nonce CSP bila ada waktu (lihat `docs/testing.md` §7).
 - Rotasi `RESEND_API_KEY`/database password secara berkala; jangan commit `.env.local`.
 
-## 11. Yang masih menunggu pemilik produk
+## 11. Checklist go-live
 
-1. Kredensial/akun: Supabase organisation untuk project production, Vercel, Resend + domain pengirim.
-2. Remote GitHub untuk push & CI.
-3. UAT dengan pengguna nyata ([uat-checklist.md](./uat-checklist.md)).
-4. Uji install PWA di perangkat fisik + pembaca layar nyata.
+- [ ] Project Supabase production terpisah dari dev + 6 migrasi diterapkan
+- [ ] Auth Site URL / Redirect URLs / template email / SMTP kustom / rate limit / Realtime aktif
+- [ ] Daily backup atau PITR aktif + uji restore ke project staging
+- [ ] Domain pengirim terverifikasi di Resend + `RESEND_API_KEY` & `INVITE_EMAIL_FROM` terisi
+- [ ] Vercel production + domain HTTPS + env production (tanpa service role/DB password)
+- [ ] Smoke test (`docs/deployment.md` §7) lulus
+- [ ] UAT dengan pengguna nyata ([uat-checklist.md](./uat-checklist.md))
+- [ ] Uji install PWA di perangkat fisik + pembaca layar nyata
+- [ ] Monitoring uptime (`/api/health`) + rate limit/WAF + Resend spend cap

@@ -12,8 +12,13 @@ import { getOrigin } from "@/lib/url";
 import { emailSchema, localeSchema } from "@/lib/validation/auth";
 
 import type { MemberActionState } from "./form-state";
-
-const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+import {
+  countPendingInvitations,
+  INVITE_TTL_MS,
+  isResendCoolingDown,
+  MAX_PENDING_INVITATIONS,
+  type InvitationSummary,
+} from "./limits";
 
 function localeFrom(formData: FormData): "en" | "id" {
   const parsed = localeSchema.safeParse(formData.get("locale"));
@@ -60,11 +65,20 @@ export async function inviteMemberAction(_prev: MemberActionState, formData: For
   if (!parsedEmail.success) return { error: "invalid_email", email: rawEmail };
   const email = parsedEmail.data;
 
+  const supabase = await createClient();
+  // Abuse guard: cap pending invitations per workspace (no schema change required).
+  const { data: invitationRows, error: listError } = await supabase.rpc("list_workspace_invitations", {
+    p_workspace_id: ctx.workspace.id,
+  });
+  if (listError) return { error: "generic", email };
+  if (countPendingInvitations((invitationRows ?? []) as InvitationSummary[]) >= MAX_PENDING_INVITATIONS) {
+    return { error: "too_many_pending", email };
+  }
+
   const token = newToken();
   const tokenHash = hashToken(token);
   const expiresAt = expiryIso();
 
-  const supabase = await createClient();
   const { data: invitationId, error } = await supabase.rpc("create_invitation", {
     p_workspace_id: ctx.workspace.id,
     p_email: email,
@@ -124,9 +138,10 @@ export async function resendInvitationAction(_prev: MemberActionState, formData:
   const { data: invitations } = await supabase.rpc("list_workspace_invitations", {
     p_workspace_id: ctx.workspace.id,
   });
-  const invitation = ((invitations ?? []) as Array<{ id: string; email: string }>).find((row) => row.id === invitationId);
+  const invitation = ((invitations ?? []) as InvitationSummary[]).find((row) => row.id === invitationId);
   if (!invitation) return { error: "invite_not_found", email: formEmail };
   const email = invitation.email;
+  if (isResendCoolingDown(invitation.expires_at)) return { error: "resend_cooldown", email };
 
   const token = newToken();
   const expiresAt = expiryIso();

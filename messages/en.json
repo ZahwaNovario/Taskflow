@@ -3,6 +3,11 @@
     "title": "Taskflow — Editorial Desk",
     "description": "One clear place for small teams to capture work, assign it, and see it through."
   },
+  "errors": {
+    "title": "Something went wrong on this page.",
+    "description": "The page couldn't load. Check your connection and try again.",
+    "retry": "Try again"
+  },
   "common": {
     "appName": "Taskflow",
     "loading": "Loading...",
@@ -218,6 +223,8 @@
       "invalid_email": "Enter a complete email address, like teammate@studio.co.",
       "already_member": "This person is already a member of {workspace}.",
       "already_pending": "This address already has a pending invitation.",
+      "too_many_pending": "This workspace already has the maximum number of pending invitations. Revoke one or wait for it to expire.",
+      "resend_cooldown": "Wait a minute before resending this invitation again.",
       "email_failed": "We couldn't send the email. Try again.",
       "email_not_configured": "Email delivery isn't configured yet. Add RESEND_API_KEY and INVITE_EMAIL_FROM on the server.",
       "invite_not_found": "That invitation no longer exists.",

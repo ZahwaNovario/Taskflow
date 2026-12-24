@@ -9,7 +9,7 @@
 ## 1. Perintah
 
 ```bash
-npm run check        # lint + typecheck + unit test (Vitest) — 45 test / 8 file
+npm run check        # lint + typecheck + unit test (Vitest) — 49 test / 9 file
 npm run test         # Vitest saja (cepat, tanpa network)
 npm run e2e          # Playwright E2E (menjalankan dev server sendiri di :3000)
 npm run db:check     # cek RLS, izin, RPC, realtime terhadap project Supabase dev (22 + 47 + 97 + 7 = 173 cek)
@@ -21,7 +21,7 @@ npm run build        # build production (wajib lulus sebelum deploy)
 - `e2e` default menjalankan `npm run dev` (agar tautan undangan mode dev tersedia) dengan Playwright Chromium; `webServer.reuseExistingServer: false` sehingga port 3000 harus bebas. Set `E2E_BASE_URL` untuk menjalankan terhadap server lain (alur undangan butuh mode dev atau Resend aktif).
 - Semua tes memakai timezone UTC (`timezoneId: "UTC"`) agar perhitungan overdue/due today deterministik.
 
-## 2. Unit test (Vitest) — 8 file, 45 test
+## 2. Unit test (Vitest) — 9 file, 49 test
 
 | File | Cakupan |
 |---|---|
@@ -33,6 +33,7 @@ npm run build        # build production (wajib lulus sebelum deploy)
 | `tests/hardening.test.ts` | `resolveOrigin` (NEXT_PUBLIC_APP_URL menang atas header), sanitasi nama (control char/whitespace) |
 | `tests/secrets.test.ts` | Tidak ada secret server-only (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, dll.) di luar modul `server-only`; hanya 3 var `NEXT_PUBLIC_*`; tidak ada `dangerouslySetInnerHTML`/`eval`; modul server tidak diimpor komponen client |
 | `tests/sw.test.ts` | Logika `public/sw.js` dalam sandbox: precache offline + aset, navigasi tidak di-cache, fallback offline per locale, cache-first aset, non-GET/cross-origin diabaikan, pembersihan cache lama |
+| `tests/members-limits.test.ts` | Guard undangan: hitungan undangan pending (abaikan kedaluwarsa/revoked), batas maksimum 20 pending per workspace, cooldown resend 60 detik |
 
 ## 3. Database / RPC (`npm run db:check`) — 173 cek
 

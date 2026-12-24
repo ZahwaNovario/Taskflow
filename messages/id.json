@@ -3,6 +3,11 @@
     "title": "Taskflow — Editorial Desk",
     "description": "Satu tempat yang jelas bagi tim kecil untuk mencatat pekerjaan, membagikannya, dan memastikannya selesai."
   },
+  "errors": {
+    "title": "Terjadi kesalahan di halaman ini.",
+    "description": "Halaman tidak dapat dimuat. Periksa koneksi Anda lalu coba lagi.",
+    "retry": "Coba lagi"
+  },
   "common": {
     "appName": "Taskflow",
     "loading": "Memuat...",
@@ -218,6 +223,8 @@
       "invalid_email": "Masukkan alamat email yang lengkap, seperti rekan@studio.co.",
       "already_member": "Orang ini sudah menjadi anggota {workspace}.",
       "already_pending": "Alamat ini sudah memiliki undangan tertunda.",
+      "too_many_pending": "Ruang kerja ini sudah mencapai batas maksimum undangan tertunda. Cabut salah satu atau tunggu hingga kedaluwarsa.",
+      "resend_cooldown": "Tunggu sebentar sebelum mengirim ulang undangan ini lagi.",
       "email_failed": "Kami tidak dapat mengirim email. Coba lagi.",
       "email_not_configured": "Pengiriman email belum dikonfigurasi. Tambahkan RESEND_API_KEY dan INVITE_EMAIL_FROM di server.",
       "invite_not_found": "Undangan itu sudah tidak ada.",

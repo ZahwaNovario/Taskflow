@@ -262,7 +262,7 @@ Header keamanan production (`next.config.ts`): `Content-Security-Policy` (`defau
 
 | Layer | Cakupan | Tool |
 |---|---|---|
-| Unit | Validasi Zod, filter/sort/tanggal, mapping error & i18n, `safeNextPath`, origin, sanitasi nama, rahasia, logika service worker | Vitest — 8 file / 45 test (`npm run check`) |
+| Unit | Validasi Zod, filter/sort/tanggal, mapping error & i18n, `safeNextPath`, origin, sanitasi nama, rahasia, logika service worker, guard undangan | Vitest — 9 file / 49 test (`npm run check`) |
 | Database/RPC | PERM-01..40, DML langsung, realtime/RLS | 4 skrip Node terhadap Supabase dev — 22 + 47 + 97 + 7 = 173 cek (`npm run db:check`) |
 | E2E | Auth/guard, board/filter/search/sort/create/quick add, drawer/Trash, read-only vs assignee, undangan + member, realtime dua sesi, mobile/bahasa | Playwright Chromium — 5 spec / 10 test (`npm run e2e`) |
 | Responsif | 390×844, 820×1180, 1024×768, 1440×900; overflow & screenshot | Matriks browser + Playwright mobile + review visual |

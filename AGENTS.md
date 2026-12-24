@@ -2,7 +2,7 @@
 
 ## Start Here
 
-- Status: **Tahap 0–9 selesai di lokal**; go-live production menunggu kredensial/akses pemilik (Supabase production, Vercel, Resend/SMTP, UAT). Lihat [docs/roadmap.md](docs/roadmap.md) bagian 8, [docs/testing.md](docs/testing.md), [docs/deployment.md](docs/deployment.md), [docs/uat-checklist.md](docs/uat-checklist.md).
+- Ringkasan proyek, fitur, setup & cara pakai: [README.md](README.md). Catatan implementasi: [docs/roadmap.md](docs/roadmap.md) bagian 8; panduan test: [docs/testing.md](docs/testing.md); runbook deploy: [docs/deployment.md](docs/deployment.md); checklist UAT: [docs/uat-checklist.md](docs/uat-checklist.md).
 - **Cara kerja:** kerjakan satu tahap, **berhenti di akhir tahap, dan laporkan progress** sebelum lanjut ke tahap berikutnya.
 - Baca [docs/README.md](docs/README.md) untuk urutan dokumen. Jangan memuat semua dokumen panjang sekaligus; baca bagian yang relevan dengan tugas.
 - Source of truth: [docs/permissions.md](docs/permissions.md) untuk izin, [docs/data-model.md](docs/data-model.md) untuk skema/RPC, [docs/architecture.md](docs/architecture.md) untuk keputusan teknis, [docs/PRD.md](docs/PRD.md) untuk perilaku produk, [docs/design/README.md](docs/design/README.md) + `design/kit/tokens.css` (disalin ke `src/app/globals.css`) untuk desain. Frame Figma hanya referensi visual (keterbatasan plan Starter); FigCraft tidak dipakai di proyek ini.

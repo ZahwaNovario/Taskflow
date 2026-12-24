@@ -4,9 +4,23 @@ Aplikasi manajemen task untuk tim kecil (2–10 orang) dengan izin yang sederhan
 
 Semua aturan izin ditegakkan di **server action + RPC Supabase `SECURITY DEFINER` + RLS**. Tabel aplikasi tidak menerima DML langsung dari client — UI yang menyembunyikan tombol bukan pengaman.
 
+## Tampilan
+
+**Board — desktop (English)**
+
+![Board desktop](docs/screenshots/board-desktop.png)
+
+**Board — mobile (English)** dan **Board — desktop (Bahasa Indonesia)**
+
+<p>
+  <img src="docs/screenshots/board-mobile.png" alt="Board mobile" width="260" />
+  <img src="docs/screenshots/board-id-desktop.png" alt="Board desktop Bahasa Indonesia" width="720" />
+</p>
+
 ## Daftar isi
 
 - [Tentang proyek](#tentang-proyek)
+- [Tampilan](#tampilan)
 - [Fitur utama](#fitur-utama)
 - [Peran & izin](#peran--izin)
 - [Stack teknologi](#stack-teknologi)
@@ -27,6 +41,7 @@ Semua aturan izin ditegakkan di **server action + RPC Supabase `SECURITY DEFINER
 - [Desain](#desain)
 - [Troubleshooting](#troubleshooting)
 - [Dokumentasi](#dokumentasi)
+- [Lisensi](#lisensi)
 
 ## Tentang proyek
 
@@ -237,6 +252,7 @@ Seed bersifat idempotent: membuat user/workspace/membership yang belum ada tanpa
 2. Development tanpa Resend: tautan undangan dicatat di log server dan ditampilkan di dialog (dengan tombol salin). Production tanpa Resend: aksi gagal `email_not_configured` dan undangan di-revoke.
 3. Penerima membuka `/invite/<token>` → login/signup → **Accept**. Token berlaku 7 hari (DB cap 30 hari); resend merotasi token (tautan lama mati); revoke menutup tautan.
 4. Owner bisa **Remove member**: task aktif/Trash yang di-assign ke member tersebut di-unassign dan dicatat di activity.
+5. Guard abuse: maksimum **20 undangan pending** per workspace dan cooldown **60 detik** antar resend undangan yang sama; sisanya ditolak dengan pesan jelas sebelum email dikirim.
 
 ## Email undangan
 
@@ -284,6 +300,7 @@ npm audit            # cek vulnerability dependency
 - `db:check` memakai service role dari `.env.local` dan **hanya boleh dijalankan ke project dev**.
 - Matriks traceability izin PERM-01..40, daftar E2E, hasil perf, dan catatan review keamanan ada di [docs/testing.md](docs/testing.md).
 - Checklist UAT 26 skenario (termasuk install PWA di perangkat fisik, Safari iOS, screen reader) ada di [docs/uat-checklist.md](docs/uat-checklist.md).
+- E2E opsional di CI: set repository variable `RUN_E2E=true` dan secrets `E2E_SUPABASE_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY`, `E2E_SUPABASE_SERVICE_ROLE_KEY` (project Supabase test terpisah; suite mereset data).
 
 ## Struktur proyek
 
@@ -385,3 +402,7 @@ Mulai dari [docs/README.md](docs/README.md):
 - [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Skill research & efficiency plan](docs/skill-plan.md)
 - [Testing & QA](docs/testing.md) · [Deployment, backup & monitoring](docs/deployment.md) · [UAT checklist](docs/uat-checklist.md)
 - [Design handoff](docs/design/README.md) · [Agent guide](AGENTS.md)
+
+## Lisensi
+
+MIT — lihat [LICENSE](LICENSE).
