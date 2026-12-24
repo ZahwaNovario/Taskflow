@@ -10,12 +10,16 @@ Semua aturan izin ditegakkan di **server action + RPC Supabase `SECURITY DEFINER
 
 ![Board desktop](docs/screenshots/board-desktop.png)
 
-**Board — mobile (English)** dan **Board — desktop (Bahasa Indonesia)**
+**Board — tablet (English)** dan **Board — mobile (English)**
 
 <p>
-  <img src="docs/screenshots/board-mobile.png" alt="Board mobile" width="260" />
-  <img src="docs/screenshots/board-id-desktop.png" alt="Board desktop Bahasa Indonesia" width="720" />
+  <img src="docs/screenshots/board-tablet.png" alt="Board tablet" width="340" />
+  <img src="docs/screenshots/board-mobile.png" alt="Board mobile" width="190" />
 </p>
+
+**Board — desktop (Bahasa Indonesia)**
+
+![Board desktop Bahasa Indonesia](docs/screenshots/board-id-desktop.png)
 
 ## Daftar isi
 

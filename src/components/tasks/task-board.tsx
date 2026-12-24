@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Plus } from "lucide-react";
 
@@ -108,6 +108,30 @@ function BoardCard({ task, locale, today, canEdit, dragging, moving, onOpenTask,
   );
 }
 
+type BoardLayout = "mobile" | "tablet" | "desktop";
+
+function subscribeBoardLayout(onChange: () => void) {
+  const tablet = window.matchMedia("(min-width: 768px)");
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  tablet.addEventListener("change", onChange);
+  desktop.addEventListener("change", onChange);
+  return () => {
+    tablet.removeEventListener("change", onChange);
+    desktop.removeEventListener("change", onChange);
+  };
+}
+
+function getBoardLayout(): BoardLayout {
+  if (window.matchMedia("(min-width: 1024px)").matches) return "desktop";
+  if (window.matchMedia("(min-width: 768px)").matches) return "tablet";
+  return "mobile";
+}
+
+// Server render uses the desktop markup; the client switches after hydration for mobile/tablet.
+function getServerBoardLayout(): BoardLayout {
+  return "desktop";
+}
+
 export function TaskBoard({
   locale,
   today,
@@ -134,9 +158,14 @@ export function TaskBoard({
   const t = useTranslations("tasks");
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<TaskStatus | null>(null);
+  const [compactStatus, setCompactStatus] = useState<TaskStatus | null>(null);
+  const layout = useSyncExternalStore(subscribeBoardLayout, getBoardLayout, getServerBoardLayout);
 
   const canEdit = (task: TaskCardData) =>
     role === "owner" || task.createdById === viewerId || task.assigneeId === viewerId;
+
+  const dotFor = (status: TaskStatus) =>
+    status === "in_progress" ? "bg-cobalt-500" : status === "done" ? "bg-green-600" : "bg-ink-400";
 
   function handleDrop(status: TaskStatus, taskId: string) {
     const current = TASK_STATUS_ORDER.flatMap((key) => columns[key].tasks).find((task) => task.id === taskId);
@@ -144,12 +173,102 @@ export function TaskBoard({
     onMove(taskId, status);
   }
 
+  const loadMoreButton = (count: number, shown: number, className?: string) =>
+    count > shown ? (
+      <button
+        type="button"
+        onClick={onLoadMore}
+        className={cn(
+          "tf-focusable flex h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-paper-400 bg-white/50 text-[12.5px] leading-[18px] font-semibold text-ink-600 hover:bg-white",
+          className,
+        )}
+      >
+        {t("loadMore")}
+      </button>
+    ) : null;
+
+  if (layout !== "desktop") {
+    const activeStatus =
+      compactStatus ?? (columns.todo.tasks.length ? "todo" : columns.in_progress.tasks.length ? "in_progress" : "done");
+    const activeColumn = columns[activeStatus];
+
+    return (
+      <div className="mt-4">
+        <div
+          role="group"
+          aria-label={t("fields.status")}
+          className="grid grid-cols-3 gap-1 rounded-[12px] bg-paper-200 p-1"
+        >
+          {TASK_STATUS_ORDER.map((status) => {
+            const on = status === activeStatus;
+            return (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setCompactStatus(status)}
+                className={cn(
+                  "tf-focusable flex min-h-10 min-w-0 cursor-pointer flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 rounded-[9px] px-1.5 py-1.5 text-center text-[12px] leading-4 transition-colors",
+                  on
+                    ? "bg-white font-semibold text-ink-900 shadow-[0_1px_2px_rgba(27,26,23,0.12)]"
+                    : "font-medium text-ink-600 hover:text-ink-900",
+                )}
+              >
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <span aria-hidden className={cn("size-2 shrink-0 rounded-full", dotFor(status))} />
+                  <span className="break-words">{t(`status.${status}`)}</span>
+                </span>
+                <span
+                  className={cn(
+                    "inline-flex h-4 min-w-[18px] shrink-0 items-center justify-center rounded-full px-1 font-mono text-[10px] leading-none font-semibold",
+                    on ? "bg-paper-200 text-ink-700" : "bg-paper-100 text-ink-600",
+                  )}
+                >
+                  {columns[status].count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          aria-label={t(`status.${activeStatus}`)}
+          className="mt-3.5 grid grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-4"
+        >
+          {activeColumn.tasks.length === 0 ? (
+            <p className="rounded-[14px] border border-dashed border-paper-400 px-3.5 py-6 text-center text-[13px] leading-[19px] text-muted md:col-span-2">
+              {t("columnEmpty")}
+            </p>
+          ) : (
+            activeColumn.tasks.map((task) => (
+              <BoardCard
+                key={task.id}
+                task={task}
+                locale={locale}
+                today={today}
+                canEdit={canEdit(task)}
+                dragging={draggingId === task.id}
+                moving={movingId === task.id}
+                onOpenTask={onOpenTask}
+                onDragStart={() => setDraggingId(task.id)}
+                onDragEnd={() => {
+                  setDraggingId(null);
+                  setDragOver(null);
+                }}
+              />
+            ))
+          )}
+          {loadMoreButton(activeColumn.count, activeColumn.tasks.length, "md:col-span-2")}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)] lg:gap-4 lg:overflow-visible lg:pb-0 xl:gap-5">
       {TASK_STATUS_ORDER.map((status, index) => {
         const col = columns[status];
-        const dot =
-          status === "in_progress" ? "bg-cobalt-500" : status === "done" ? "bg-green-600" : "bg-ink-400";
+        const dot = dotFor(status);
         return (
           <section
             key={status}
@@ -227,15 +346,7 @@ export function TaskBoard({
                 ))
               )}
 
-              {col.count > col.tasks.length ? (
-                <button
-                  type="button"
-                  onClick={onLoadMore}
-                  className="tf-focusable flex h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-paper-400 bg-white/50 text-[12.5px] leading-[18px] font-semibold text-ink-600 hover:bg-white"
-                >
-                  {t("loadMore")}
-                </button>
-              ) : null}
+              {loadMoreButton(col.count, col.tasks.length)}
             </div>
           </section>
         );
