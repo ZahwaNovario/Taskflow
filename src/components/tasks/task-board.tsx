@@ -145,7 +145,7 @@ export function TaskBoard({
   }
 
   return (
-    <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:pb-0 xl:gap-5">
+    <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:grid-rows-[minmax(0,1fr)] lg:gap-4 lg:overflow-visible lg:pb-0 xl:gap-5">
       {TASK_STATUS_ORDER.map((status, index) => {
         const col = columns[status];
         const dot =
@@ -154,9 +154,9 @@ export function TaskBoard({
           <section
             key={status}
             aria-label={t(`status.${status}`)}
-            className="w-[calc(100vw-64px)] max-w-[332px] shrink-0 snap-start md:w-[292px] md:max-w-none lg:w-auto"
+            className="w-[calc(100vw-64px)] max-w-[332px] shrink-0 snap-start md:w-[292px] md:max-w-none lg:flex lg:min-h-0 lg:w-auto lg:flex-col lg:rounded-2xl lg:border lg:border-paper-200 lg:bg-paper-100/60 lg:p-3"
           >
-            <div className="flex items-center gap-2 border-b-2 border-ink-900 pb-2.5">
+            <div className="flex shrink-0 items-center gap-2 border-b-2 border-ink-900 pb-2.5 lg:px-1">
               <span
                 aria-hidden
                 className="font-mono text-[11px] leading-4 font-semibold tracking-[0.08em] text-ink-500"
@@ -183,7 +183,7 @@ export function TaskBoard({
 
             <div
               className={cn(
-                "mt-3.5 flex flex-col gap-3 rounded-[14px] transition-colors",
+                "mt-3.5 flex flex-col gap-3 rounded-[14px] transition-colors lg:mt-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:px-0.5 lg:pb-0.5 lg:[scrollbar-width:thin]",
                 dragOver === status && "bg-accent-soft/70 ring-2 ring-persimmon-200 ring-offset-2 ring-offset-canvas",
               )}
               onDragOver={(event) => {

@@ -303,7 +303,13 @@ export function TaskWorkspaceView({
   ];
 
   return (
-    <div className="px-4 pt-6 pb-24 md:px-6 md:pt-5 md:pb-10 xl:px-8 xl:pt-6">
+    <div
+      className={cn(
+        "px-4 pt-6 pb-24 md:px-6 md:pt-5 md:pb-10 xl:px-8 xl:pt-6",
+        // Board view fills the desktop viewport so each status column scrolls independently.
+        view === "board" && "lg:flex lg:h-full lg:flex-col lg:overflow-hidden lg:pb-6",
+      )}
+    >
       {/* Page head */}
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
@@ -586,7 +592,14 @@ export function TaskWorkspaceView({
           </div>
         </div>
       ) : (
-        <div aria-busy={isPending} className={cn("transition-opacity", isPending && "opacity-60")}>
+        <div
+          aria-busy={isPending}
+          className={cn(
+            "transition-opacity",
+            isPending && "opacity-60",
+            view === "board" && "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col",
+          )}
+        >
           {view === "list" && list ? (
             <TaskListView
               locale={locale}
