@@ -5,6 +5,7 @@
   },
   "common": {
     "appName": "Taskflow",
+    "loading": "Memuat...",
     "language": "Bahasa",
     "switchLanguage": "Ganti bahasa",
     "languages": {

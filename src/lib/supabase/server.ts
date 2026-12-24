@@ -5,8 +5,9 @@ import { cookies } from "next/headers";
 
 /**
  * Supabase client for Server Components, Server Actions and Route Handlers.
- * Sessions live in HttpOnly cookies managed by @supabase/ssr; never trust getSession() alone —
- * callers must use auth.getUser() for authorization (see docs/architecture.md §5.1).
+ * Sessions live in cookies managed by @supabase/ssr; never trust getSession() alone —
+ * callers must verify the session with auth.getClaims() (or auth.getUser()) for authorization
+ * (see docs/architecture.md §5.1).
  */
 export async function createClient() {
   const cookieStore = await cookies();

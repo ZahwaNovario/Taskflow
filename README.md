@@ -170,6 +170,7 @@ npm run icons        # regenerasi ikon PWA & favicon dari brand mark (sharp)
 Catatan:
 
 - `npm run dev` butuh `.env.local` berisi URL + publishable key Supabase.
+- Mode `npm run dev` meng-compile route saat pertama dibuka dan menjalankan HMR — untuk navigasi yang terasa cepat, gunakan build production lokal (`npm run build && npm start`).
 - `npm run e2e` menjalankan `npm run dev` otomatis; **port 3000 harus bebas**. Set `E2E_BASE_URL` bila ingin menarget server yang sudah berjalan. E2E mereset data dev ke baseline lewat service role (dev saja).
 - Build production membutuhkan `NEXT_PUBLIC_APP_URL` dan variabel Supabase; CSP dihitung saat build dari `NEXT_PUBLIC_SUPABASE_URL`, jadi ubah env berarti rebuild/redeploy.
 

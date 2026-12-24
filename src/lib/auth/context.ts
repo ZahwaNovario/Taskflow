@@ -19,35 +19,46 @@ export type SessionContext = {
   workspace: WorkspaceContext | null;
 };
 
+type WorkspaceRow = {
+  id: string;
+  name: string;
+  workspace_members: { count: number }[] | null;
+};
+
 type MembershipRow = {
   workspace_id: string;
   role: UserRole;
-  workspaces: { id: string; name: string } | { id: string; name: string }[] | null;
+  workspaces: WorkspaceRow | WorkspaceRow[] | null;
 };
 
 /**
  * Single source of session + workspace context for Server Components.
- * Always asks auth.getUser() (validated with Supabase Auth, not just a decoded cookie).
+ * Verifies the session with auth.getClaims() (local JWT signature check for asymmetric
+ * signing keys, Auth-server fallback for symmetric keys) — not just a decoded cookie.
  */
 export const getSessionContext = cache(async (): Promise<SessionContext | null> => {
   const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
+  if (claimsError || !claims?.sub) return null;
 
+  const userId = claims.sub;
+  const email = typeof claims.email === "string" ? claims.email : "";
+
+  // Profile + membership (+ workspace + member count in one embed) run in parallel.
   const [{ data: profileRow }, { data: membershipRow }] = await Promise.all([
-    supabase.from("profiles").select("display_name, locale").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("display_name, locale").eq("id", userId).maybeSingle(),
     supabase
       .from("workspace_members")
-      .select("workspace_id, role, workspaces(id, name)")
-      .eq("user_id", user.id)
+      .select("workspace_id, role, workspaces(id, name, workspace_members(count))")
+      .eq("user_id", userId)
       .maybeSingle(),
   ]);
 
-  const email = user.email ?? "";
-  const fallbackName = (user.user_metadata?.display_name as string | undefined)?.trim() || email.split("@")[0] || "Member";
+  const metadata = claims.user_metadata as { display_name?: unknown } | undefined;
+  const metadataName = typeof metadata?.display_name === "string" ? metadata.display_name.trim() : "";
+  const fallbackName = metadataName || email.split("@")[0] || "Member";
 
   const profile = {
     displayName: (profileRow?.display_name as string | undefined) ?? fallbackName,
@@ -58,21 +69,16 @@ export const getSessionContext = cache(async (): Promise<SessionContext | null> 
   const membership = membershipRow as MembershipRow | null;
   if (membership) {
     const ws = Array.isArray(membership.workspaces) ? membership.workspaces[0] : membership.workspaces;
-    const { count } = await supabase
-      .from("workspace_members")
-      .select("user_id", { count: "exact", head: true })
-      .eq("workspace_id", membership.workspace_id);
-
     workspace = {
       id: membership.workspace_id,
       name: ws?.name ?? "",
       role: membership.role,
-      memberCount: count ?? 1,
+      memberCount: ws?.workspace_members?.[0]?.count ?? 1,
     };
   }
 
   return {
-    user: { id: user.id, email },
+    user: { id: userId, email },
     profile,
     workspace,
   };

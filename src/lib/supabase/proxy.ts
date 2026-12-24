@@ -32,8 +32,10 @@ export async function refreshSession(request: NextRequest): Promise<NextResponse
     },
   );
 
-  // Do not remove: this call is what refreshes an expired token.
-  await supabase.auth.getUser();
+  // Do not remove: getClaims() loads the session (refreshing an expired token and writing
+  // cookies via setAll) and verifies the JWT signature — locally for asymmetric signing keys,
+  // falling back to the Auth server for symmetric keys.
+  await supabase.auth.getClaims();
 
   return response;
 }

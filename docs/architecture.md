@@ -99,7 +99,8 @@ Nama file final dapat menyesuaikan versi stabil Next.js saat implementasi; batas
 
 - Email + password melalui Supabase Auth; verifikasi email aktif; reset password lewat email.
 - Password minimal mengikuti kebijakan Supabase yang dikonfigurasi (minimal 8 karakter).
-- Session disimpan di cookie oleh `@supabase/ssr`; server selalu memanggil `auth.getUser()` untuk otorisasi (bukan hanya `getSession()`).
+- Session disimpan di cookie oleh `@supabase/ssr`; server memverifikasi sesi dengan `auth.getClaims()` (verifikasi tanda tangan JWT secara lokal untuk signing key asimetris — proyek Supabase baru memakai ES256 — dan fallback ke Auth server untuk kunci simetris HS256), bukan hanya `getSession()`. Ini menghilangkan dua round-trip jaringan ke Auth per navigasi (proxy + server component) dibanding `auth.getUser()`; `getUser()` tetap dipakai di server action yang butuh objek user terkini (`updateUser`, logout, resend verifikasi).
+- Konteks sesi (`src/lib/auth/context.ts`) mengambil profil + membership + workspace + jumlah member dalam satu batch paralel (`workspaces(id, name, workspace_members(count))`), di-cache per request dengan React `cache()`. Setiap halaman app (`board`, `my`, `list`, `members`, `settings`, `trash`, `tasks/[id]`) punya `loading.tsx` yang memakai skeleton `AppLoading` — fallback di-prefetch sehingga perpindahan halaman langsung menampilkan kerangka UI sambil data server dimuat.
 - Route terproteksi: request tanpa user diarahkan ke halaman login sesuai locale. Route auth/undangan tetap dapat diakses tanpa sesi.
 - Logout menghapus cookie sesi dan mengarahkan ke halaman login.
 

@@ -5,6 +5,7 @@
   },
   "common": {
     "appName": "Taskflow",
+    "loading": "Loading...",
     "language": "Language",
     "switchLanguage": "Switch language",
     "languages": {
