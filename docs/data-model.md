@@ -289,7 +289,7 @@ Aturan `p_patch` pada `update_task`:
 ## 9. Hal yang Perlu Diverifikasi Saat Implementasi
 
 - Perilaku Realtime Postgres Changes terhadap RLS dan filter `workspace_id` pada project Supabase yang dipakai (Stage 7).
-- Dukungan `@supabase/ssr` dan pola refresh cookie terbaru — **terverifikasi Tahap 3** (`@supabase/ssr` 0.12.x, cookie HttpOnly via `proxy.ts` + `auth.getUser()`).
+- Dukungan `@supabase/ssr` dan pola refresh cookie terbaru — **terverifikasi** (`@supabase/ssr` 0.12.x, cookie sesi via `proxy.ts` + `auth.getClaims()`).
 - Kebutuhan index trigram setelah data uji mencapai skala target (Stage 8–9).
 
 ### Catatan implementasi Tahap 3 (23 Des 2026)
@@ -315,7 +315,6 @@ Aturan `p_patch` pada `update_task`:
 - `update_task`: key di luar allowlist (`title`, `description`, `status`, `priority`, `due_date`, `assignee_id`) ditolak `INVALID_INPUT`; `assignee_id` di patch hanya untuk owner/creator (seluruh panggilan ditolak `FORBIDDEN` bila tidak); diff dihitung terhadap baris terkunci; update tanpa perubahan tidak menulis activity; satu panggilan bisa menulis `task_updated` + `status_changed` + `assignee_changed` dalam transaksi yang sama.
 - `remove_workspace_member` sekarang meng-unassign semua task target (aktif + Trash), menulis `assignee_changed` (`from_user_id = target`, `to_user_id = null`) atas nama owner, lalu menghapus membership; `created_by` task tidak diubah (ADR-14 selesai).
 - `list_task_activities`: hasil terbaru lebih dulu (`id desc`), cursor `p_before_id`, limit 1–30 (`INVALID_INPUT` di luar itu), `actor_name` di-join dari `profiles`; task tak dikenal → `NOT_FOUND`.
-- Realtime: publikasi `supabase_realtime` untuk `tasks` belum ditambahkan (dijadwalkan Tahap 7 sesuai roadmap).
 - Verifikasi otomatis: `scripts/db-check-tasks.mjs` — 97 cek (PERM-01..27 untuk task/Trash/keanggotaan, PERM-36..37 DML langsung ditolak, PERM-40 lock dua mutasi bersamaan; cakupan: create/validasi, edit creator/assignee/owner, assignee terkunci, unassign/reassign, isolasi lintas workspace, RLS task + activity, soft delete/restore/hapus permanen + cascade activity, pagination/limit/visibilitas activity, unassign saat member dikeluarkan untuk task aktif & Trash, anggota kembali via undangan memulihkan hak creator, anon ditolak) semuanya lulus. Total `npm run db:check` = 22 + 45 + 97 = 164 cek.
 
 ### Catatan implementasi Tahap 6 (23 Des 2026)
@@ -324,7 +323,6 @@ Aturan `p_patch` pada `update_task`:
 - `Overdue` = `due_date < today` dan `status <> 'done'`; `Due today` = `due_date = today` dan `status <> 'done'` (PRD VIEW-04). `today` berasal dari tanggal lokal browser (cookie `tf_today` yang disinkronkan `TodaySync`); tanpa cookie dipakai tanggal UTC.
 - Pencarian memakai `ILIKE` pada `title`/`description` (case-insensitive) dengan pola di-quote (`"*q*"`) agar aman terhadap grammar `or` PostgREST; wildcard `*`/`%`/`_` dari pengguna tetap berperilaku wildcard.
 - Load more: `page` menaikkan batas baris per kolom (board) / list menjadi `50 × page`; `count` dari PostgREST tetap total baris yang cocok filter.
-- Realtime (publikasi `supabase_realtime` untuk `tasks`, VIEW-06) tetap dijadwalkan Tahap 7; halaman Trash/restore/hapus permanen UI juga Tahap 7.
 
 ### Catatan implementasi Tahap 7 (23 Des 2026)
 
@@ -345,5 +343,4 @@ Aturan `p_patch` pada `update_task`:
 - **Tidak ada migrasi database baru** (skema tetap 6 migrasi Tahap 3–7).
 - **Testing:** unit test Vitest menjadi 45 test (8 file: tambah `next-path`, `secrets`, `hardening`, `sw`); `db-check-members.mjs` ditambah 2 cek PERM-28 → total `db:check` = 22 + 47 + 97 + 7 = 173 cek; Playwright E2E 10 test (5 spec) terhadap dev server; `perf-check.mjs` pada 2.000 task (median 279–412 ms per jalur, pagination ok). Matriks PERM-01..40 & detail ada di `docs/testing.md`.
 - **Hardening:** `resolveOrigin` (`NEXT_PUBLIC_APP_URL` prioritas), cookie `Secure` production, normalisasi locale di guard, allow-list OTP type, resend undangan memakai email DB, sanitasi nama & subjek email, header COOP/X-DNS-Prefetch-Control + CSP/HSTS production (lihat `architecture.md` §10, ADR-25).
-- **Dokumen baru:** `docs/testing.md`, `docs/deployment.md`, `docs/uat-checklist.md`.
-- **Belum:** Supabase production, Vercel production, Resend/SMTP + email nyata, GitHub remote/CI, UAT pengguna, perangkat fisik PWA/screen reader — semuanya butuh kredensial/akses pemilik; langkah ada di `docs/deployment.md`.
+- **Dokumen terkait:** `docs/testing.md`, `docs/deployment.md`, `docs/uat-checklist.md`.

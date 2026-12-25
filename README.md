@@ -57,7 +57,7 @@ Dokumen sumber kebenaran:
 - Izin & matriks akses: [docs/permissions.md](docs/permissions.md)
 - Skema database & RPC: [docs/data-model.md](docs/data-model.md)
 - Keputusan teknis: [docs/architecture.md](docs/architecture.md)
-- Rencana & catatan implementasi: [docs/roadmap.md](docs/roadmap.md)
+- Rencana & backlog: [docs/roadmap.md](docs/roadmap.md)
 
 ## Fitur utama
 
@@ -331,7 +331,7 @@ taskflow/
 ├─ public/                     # sw.js, icons PWA
 ├─ design/                     # kit Editorial Desk, generator 47 frame, prototipe (docs/design/)
 ├─ docs/                       # PRD, permissions, data-model, architecture, roadmap, testing,
-│                              # deployment, uat-checklist, design, skill-plan
+│                              # deployment, uat-checklist, design
 ├─ .github/workflows/ci.yml    # CI: npm ci + lint + typecheck + test + build
 ├─ next.config.ts              # header keamanan/CSP production, header SW
 ├─ playwright.config.ts        # konfigurasi E2E
@@ -381,7 +381,7 @@ Sistem desain **Editorial Desk** — lihat handoff di [docs/design/README.md](do
 - Peta komponen → shadcn/ui: [docs/design/components.md](docs/design/components.md).
 - Inventaris layar & frame Figma: [docs/design/screens.md](docs/design/screens.md), [docs/design/figma-map.md](docs/design/figma-map.md).
 - Prototipe klik-tembus: `node design/server.mjs design 4173` → `http://localhost:4173/prototype.html`.
-- Galeri 47 frame statis: `http://localhost:4173/dist/index.html`.
+- Setelah `node design/build.mjs`: galeri 47 frame statis ada di `http://localhost:4173/dist/index.html`.
 
 ## Troubleshooting
 
@@ -403,7 +403,7 @@ Sistem desain **Editorial Desk** — lihat handoff di [docs/design/README.md](do
 Mulai dari [docs/README.md](docs/README.md):
 
 - [PRD](docs/PRD.md) · [Permissions & access control](docs/permissions.md) · [Data model](docs/data-model.md)
-- [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Skill research & efficiency plan](docs/skill-plan.md)
+- [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
 - [Testing & QA](docs/testing.md) · [Deployment, backup & monitoring](docs/deployment.md) · [UAT checklist](docs/uat-checklist.md)
 - [Design handoff](docs/design/README.md) · [Agent guide](AGENTS.md)
 

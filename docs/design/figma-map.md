@@ -1,7 +1,7 @@
 # Peta Figma — frame ↔ node ID
 
 File: [Taskflow — Product Design (MVP)](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU) · `fileKey` `vZm4RQa5qmX8xqDR16X9bU` · plan **Starter** (3 halaman).
-Semua 47 frame di-capture pada 22 Des 2026 lewat MCP resmi `generate_figma_design` (`bindVariables=true`), satu capture per frame, dan tercatat di `design/figma-capture.json` (dibaca juga oleh `design/build.mjs` untuk mengisi `design/dist/manifest.json`).
+Semua 47 frame dicapture ke Figma pada 22 Des 2026 dan ledger node ID-nya tercatat di `design/figma-capture.json` (dibaca juga oleh `design/build.mjs` untuk mengisi `design/dist/manifest.json`).
 
 ## Ringkasan
 
@@ -83,17 +83,8 @@ Semua 47 frame di-capture pada 22 Des 2026 lewat MCP resmi `generate_figma_desig
 | M08 | Trash — Owner | `48:2` | [buka](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=48-2) |
 | M09 | Task — Read-only | `49:2` | [buka](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU?node-id=49-2) |
 
-## Metode capture (untuk rekam ulang / menambah frame)
+## Catatan
 
-1. Sajikan kit: `node design/server.mjs design 4173`.
-2. Panggil `generate_figma_design({ sessionId, fileKey, promptId: <uuid baru>, nodeId: <halaman tujuan> })` → dapatkan `captureId`.
-3. Buka `http://localhost:4173/dist/s/<slug>.html#figmacapture=<captureId>&figmaendpoint=<encoded https://mcp.figma.com/mcp/capture/<captureId>/submit?bindVariables=true&promptId=<promptId>>&figmadelay=<ms>` (2500–7000 ms untuk board tinggi).
-4. Poll `generate_figma_design({ sessionId, fileKey, promptId, captureId })` tiap 5 detik sampai selesai → URL hasil berisi `node-id=<a>-<b>` → catat sebagai `a:b` di `design/figma-capture.json`, lalu jalankan `node design/build.mjs`.
-Slug tiap frame ada di `design/dist/manifest.json` (`slug`).
-
-## Keterbatasan plan Starter & cara membaca hasilnya
-
-- Kuota tool MCP native (variabel, komponen, text style, prototype link, baca node) habis di plan Starter; satu-satunya jalur tulis adalah capture di atas. Jadi isi Figma = **47 frame editable** (layer hasil capture), **bukan** pustaka komponen/variabel native dan **tanpa** link prototype.
-- Verifikasi visual balik lewat tool baca Figma tidak bisa dilakukan; konfirmasi keberadaan frame berasal dari respons capture (node ID).
-- Jika nanti kuota reset / plan di-upgrade: buat variabel dari `design/kit/tokens.css`, komponen dari `design/kit/components.css` (lihat [components.md](./components.md)), lalu sambungkan prototype mengikuti alur di [screens.md](./screens.md) bagian 6.
-- Prototipe klik-tembus yang hidup ada di `design/prototype.html`; FigCraft dipertimbangkan untuk proyek lain, bukan proyek ini.
+- Setiap frame tersedia sebagai HTML yang digenerate `node design/build.mjs` ke `design/dist/s/<slug>.html`; slug ada di `design/dist/manifest.json`.
+- File Figma berisi 47 frame editable hasil capture; prototipe klik-tembus yang hidup ada di `design/prototype.html`.
+- Untuk mengubah desain: edit sumber di `design/kit/*.css` dan generator `design/*.mjs`, jalankan `node design/build.mjs`, lalu capture ulang frame ke Figma bila perlu.

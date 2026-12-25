@@ -21,6 +21,9 @@
 /.next/
 /out/
 
+# generated design prototype output (npm/node design/build.mjs)
+/design/dist/
+
 # production
 /build
 

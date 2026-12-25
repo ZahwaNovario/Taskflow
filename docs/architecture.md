@@ -13,7 +13,7 @@
 3. **Mobile-first, tiga breakpoint.** Desain dan implementasi dimulai dari mobile, lalu diperluas ke tablet dan desktop sesuai Figma.
 4. **Bilingual-first.** Tidak ada teks UI hardcoded; semua lewat `next-intl`.
 5. **Sederhana dan konservatif.** Tidak ada abstraction, library, atau layanan yang belum dibutuhkan MVP. Keputusan teknis besar dicatat sebagai ADR di Bagian 13.
-6. **Just-in-time skill research.** Skill/tool baru diriset saat tahapnya dimulai, tidak dipasang massal di awal (lihat [skill-plan.md](./skill-plan.md)).
+6. **Keputusan teknis terdokumentasi.** Tambahkan ADR saat mengubah arsitektur, skema, atau alur keamanan.
 
 ## 2. Stack dan Tooling
 
@@ -259,7 +259,7 @@ Header keamanan production (`next.config.ts`): `Content-Security-Policy` (`defau
 - **Production**: project Supabase production terpisah; migrasi diterapkan via `npx supabase db push` (atau SQL editor untuk bootstrap awal) dengan urutan versi di `supabase/migrations/`.
 - **Konfigurasi Supabase Auth**: Site URL, redirect URL (preview + production), SMTP kustom, template email, verifikasi email aktif.
 - **Backup**: aktifkan backup harian Supabase (sesuai paket) dan dokumentasikan prosedur restore; ekspor `pg_dump` berkala sebelum rilis besar.
-- **Monitoring**: log Vercel + Supabase; error tracking (mis. Sentry) dapat ditambahkan di Tahap 9 bila diperlukan.
+- **Monitoring**: log Vercel + Supabase; error tracking (mis. Sentry) dapat ditambahkan bila diperlukan.
 - **Rollback**: Vercel instant rollback untuk aplikasi; migrasi database harus backward-compatible (hindari drop kolom di rilis yang sama dengan pemakaian lama).
 
 ## 12. Strategi Testing
@@ -271,7 +271,7 @@ Header keamanan production (`next.config.ts`): `Content-Security-Policy` (`defau
 | E2E | Auth/guard, board/filter/search/sort/create/quick add, drawer/Trash, read-only vs assignee, undangan + member, realtime dua sesi, mobile/bahasa | Playwright Chromium — 5 spec / 10 test (`npm run e2e`) |
 | Responsif | 390×844, 820×1180, 1024×768, 1440×900; overflow & screenshot | Matriks browser + Playwright mobile + review visual |
 | Performa | 2.000 task: board/list/filter/search/quick counts + pagination | `scripts/perf-check.mjs` (`npm run perf:check`) |
-| Keamanan | Review RLS/RPC/action/cookie/CSP/SW, secret & XSS test, audit dependensi, header production | Review `security-engineer` + `tests/secrets.test.ts` + `npm audit` |
+| Keamanan | Review RLS/RPC/action/cookie/CSP/SW, secret & XSS test, audit dependensi, header production | Review keamanan internal + `tests/secrets.test.ts` + `npm audit` |
 | Aksesibilitas | Nama aksesibel, label, heading, landmark, kontras teks, fokus dialog, keyboard | Skrip audit in-page + inspeksi browser + Playwright |
 
 Test database/E2E memakai Supabase dev & dev server dan membersihkan fixture; jangan arahkan ke project production. Detail lengkap & matriks PERM: [testing.md](./testing.md).

@@ -1,6 +1,6 @@
 # Inventaris Layar & Alur
 
-Semua frame ada di file Figma [Taskflow — Product Design (MVP)](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU) dan di `design/dist/s/*.html`. Peta node ID ada di [figma-map.md](./figma-map.md). Sumber data contoh: **Studio North**, owner Raka Wijaya, member Maya/Dimas/Sari/Theo, undangan tertunda `nina@studionorth.co` (kedaluwarsa Jum, 25 Des 2026), hari ini **Selasa, 22 Desember 2026**, 8 task aktif `T-011…T-018`, 2 item Trash `T-009`/`T-008`.
+Semua frame ada di file Figma [Taskflow — Product Design (MVP)](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU) dan dapat digenerate ulang sebagai HTML di `design/dist/s/*.html` lewat `node design/build.mjs`. Peta node ID ada di [figma-map.md](./figma-map.md). Sumber data contoh: **Studio North**, owner Raka Wijaya, member Maya/Dimas/Sari/Theo, undangan tertunda `nina@studionorth.co` (kedaluwarsa Jum, 25 Des 2026), hari ini **Selasa, 22 Desember 2026**, 8 task aktif `T-011…T-018`, 2 item Trash `T-009`/`T-008`.
 
 ## 1. Board — halaman `00 — Cover & Foundations`
 

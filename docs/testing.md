@@ -121,7 +121,7 @@ Pagination: halaman 1 & 2 masing-masing 50 baris, tanpa overlap. Semua jalur di 
 
 ## 7. Review keamanan (Tahap 9)
 
-Review read-only oleh agen `security-engineer` (migration SQL/RLS/RPC, server action, cookie, CSP, service worker, rahasia): **tidak ada temuan High/Critical**. Tindak lanjut yang sudah diperbaiki di kode:
+Review keamanan internal (read-only) atas migration SQL/RLS/RPC, server action, cookie, CSP, service worker, dan rahasia: **tidak ada temuan High/Critical**. Tindak lanjut yang sudah diperbaiki di kode:
 
 - **Origin link/auth/invite**: `resolveOrigin` (`src/lib/origin.ts`) memprioritaskan `NEXT_PUBLIC_APP_URL`; header `X-Forwarded-Host` hanya fallback dev → menutup host-header poisoning. Wajib isi `NEXT_PUBLIC_APP_URL` production.
 - **Cookie**: `secure` di production untuk cookie Supabase (server & browser client), `NEXT_LOCALE`, dan `tf_today` (saat HTTPS).

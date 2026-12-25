@@ -2,10 +2,9 @@
 
 ## Start Here
 
-- Ringkasan proyek, fitur, setup & cara pakai: [README.md](README.md). Catatan implementasi: [docs/roadmap.md](docs/roadmap.md) bagian 8; panduan test: [docs/testing.md](docs/testing.md); runbook deploy: [docs/deployment.md](docs/deployment.md); checklist UAT: [docs/uat-checklist.md](docs/uat-checklist.md).
-- **Cara kerja:** kerjakan satu tahap, **berhenti di akhir tahap, dan laporkan progress** sebelum lanjut ke tahap berikutnya.
-- Baca [docs/README.md](docs/README.md) untuk urutan dokumen. Jangan memuat semua dokumen panjang sekaligus; baca bagian yang relevan dengan tugas.
-- Source of truth: [docs/permissions.md](docs/permissions.md) untuk izin, [docs/data-model.md](docs/data-model.md) untuk skema/RPC, [docs/architecture.md](docs/architecture.md) untuk keputusan teknis, [docs/PRD.md](docs/PRD.md) untuk perilaku produk, [docs/design/README.md](docs/design/README.md) + `design/kit/tokens.css` (disalin ke `src/app/globals.css`) untuk desain. Frame Figma hanya referensi visual (keterbatasan plan Starter); FigCraft tidak dipakai di proyek ini.
+- Ringkasan proyek, fitur, setup & cara pakai: [README.md](README.md).
+- Dokumentasi: [docs/README.md](docs/README.md) · rencana & backlog: [docs/roadmap.md](docs/roadmap.md) · panduan test: [docs/testing.md](docs/testing.md) · runbook deploy: [docs/deployment.md](docs/deployment.md) · checklist UAT: [docs/uat-checklist.md](docs/uat-checklist.md).
+- Source of truth: [docs/permissions.md](docs/permissions.md) untuk izin, [docs/data-model.md](docs/data-model.md) untuk skema/RPC, [docs/architecture.md](docs/architecture.md) untuk keputusan teknis, [docs/PRD.md](docs/PRD.md) untuk perilaku produk, [docs/design/README.md](docs/design/README.md) + `design/kit/tokens.css` (disalin ke `src/app/globals.css`) untuk desain.
 
 ## Aturan Produk yang Tidak Boleh Dilanggar
 
@@ -16,35 +15,25 @@
 - `service_role` key dan secret lain hanya di server; tidak pernah di kode client atau variabel `NEXT_PUBLIC_*`.
 - Semua teks UI harus tersedia dalam `en` (default) dan `id`; tidak ada teks hardcoded.
 - Responsif wajib untuk **mobile (<768px), tablet (768–1023px), desktop (≥1024px)**; tablet portrait dan landscape ikut dicek.
-- Jangan menambah fitur Fase 2 (komentar, notifikasi, project, subtask, dll.) tanpa persetujuan user dan pembaruan PRD/izin lebih dulu.
+- Jangan menambah fitur Fase 2 (komentar, notifikasi, project, subtask, dll.) tanpa persetujuan pemilik produk dan pembaruan PRD/izin lebih dulu.
 - Setiap perubahan perilaku/arsitektur memperbarui dokumen terkait di PR yang sama.
 
 ## Desain dan Kode
 
-- Desain berasal dari sistem **Editorial Desk** Tahap 1 (`docs/design/`, `design/kit/`, frame Figma). Sebelum memakai tool Figma, baca skill resmi Figma MCP yang diwajibkan lebih dulu.
+- Desain berasal dari sistem **Editorial Desk** (`docs/design/`, `design/kit/`, frame Figma).
 - Ikuti token dan komponen Figma; jangan menciptakan warna, spacing, atau komponen di luar token tanpa persetujuan.
-- Hindari AI slop: tidak ada gradien dekoratif acak, emoji sebagai ikon, data palsu, lorem ipsum, copy klise, atau shadcn default tanpa kustomisasi token. Detail: [docs/skill-plan.md](docs/skill-plan.md).
+- Hindari AI slop: tidak ada gradien dekoratif acak, emoji sebagai ikon, lorem ipsum, atau copy klise.
 - Kode sederhana, TypeScript strict, validasi Zod di boundary, error terpetakan ke i18n, tanpa abstraksi/dependency yang belum perlu.
-- Environment: Node 26.8.1 + npm 12.0.2 (pnpm, Docker, Supabase CLI global tidak tersedia). Gunakan Supabase Cloud untuk development; migrasi via `npx supabase`. Jangan berasumsi ada Supabase lokal.
+- Environment: Node 26+ dan npm. Gunakan Supabase Cloud untuk development; migrasi via `npx supabase`. Jangan berasumsi ada Supabase lokal.
 
-## Skill dan Riset
+## Riset & Dependency
 
-- Cek skill internal yang diiklankan sesi lebih dulu. Jangan scan folder skill.
-- Untuk Figma, gunakan resource/skill resmi Figma MCP (mis. `figma-use`, `figma-generate-design`, `figma-generate-library` sesuai kebutuhan).
-- Skill eksternal hanya boleh di-**discovery/evaluasi read-only** dulu; jangan clone, unduh, jalankan, atau memuatnya dengan tool `skill` sebelum evaluasi dan persetujuan eksplisit user. Ikuti kebijakan skill global dan catat di [docs/skill-plan.md](docs/skill-plan.md).
-- Riset dilakukan just-in-time saat tahap membutuhkannya; jangan meriset semua tahap di awal. Jika skill kurang di tengah jalan, cari saat itu juga.
-
-## Hemat Token
-
-- Baca file secara bertarget (`grep` dulu, lalu baca bagian yang perlu); jangan dump seluruh dokumen/log ke chat.
-- Laporkan ringkasan hasil dan keputusan, bukan isi mentah.
-- Batch panggilan independen; hindari riset/verifikasi berulang yang sudah tercatat.
-- Brief subagent harus sempit dan meminta ringkasan, bukan output panjang.
-- Muat skill secara progresif; jangan mengulang riset kandidat yang sudah ada.
+- Gunakan dokumentasi resmi framework/library dan riset just-in-time saat membutuhkannya.
+- Hindari menambah dependency baru tanpa alasan jelas; utamakan solusi yang sudah ada di stack.
 
 ## Gate Sebelum Menandai Selesai
 
-- Lint, typecheck, dan build lulus (setelah scaffold tersedia).
+- Lint, typecheck, dan build lulus.
 - Test izin ditambah/diperbarui untuk perubahan otorisasi; test UI/E2E untuk alur yang berubah.
 - UI dicek di tiga breakpoint; bandingkan dengan Figma bila relevan.
 - Tidak ada secret, teks hardcoded, atau dokumen yang tertinggal.

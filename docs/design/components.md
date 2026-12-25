@@ -50,7 +50,7 @@ Prinsip: setiap spesimen di halaman Components menjadi **tepat satu komponen** d
 - Target sentuh mobile minimal 44×44 (tombol `lg` 48, input 46, tab 36 tinggi dengan area tap lebih).
 - Bahasa Indonesia 15–30% lebih panjang: tombol & chip tumbuh, jangan ellipsis label; hanya judul yang boleh dipotong.
 
-## 4. Aturan Anti-AI-Slop (dari F-03 / skill-plan)
+## 4. Aturan Anti-AI-Slop
 
 - Tanpa gradien dekoratif acak, emoji ikon, lorem ipsum, data palsu, atau copy klise ("Supercharge…", "Oops! Something went wrong").
 - Copy contoh selalu nyata dan spesifik studio: nama orang, task, tanggal, dan aktivitas masuk akal (Studio North, 22 Des 2026).

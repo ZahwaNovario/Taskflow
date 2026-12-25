@@ -1,6 +1,6 @@
 # Dokumentasi Taskflow
 
-Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.md](./testing.md) · checklist UAT: [uat-checklist.md](./uat-checklist.md) · catatan implementasi: [roadmap.md](./roadmap.md) bagian 8.
+Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.md](./testing.md) · checklist UAT: [uat-checklist.md](./uat-checklist.md) · rencana & backlog: [roadmap.md](./roadmap.md).
 
 ## Daftar Dokumen
 
@@ -10,14 +10,12 @@ Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.m
 | [permissions.md](./permissions.md) | Source of truth izin: predikat, matriks, aturan per area, lapisan penegakan, test case PERM-01..40 |
 | [data-model.md](./data-model.md) | ERD, tabel, constraint, index, RLS, katalog RPC, bentuk activity log, alur data penting |
 | [architecture.md](./architecture.md) | Stack, struktur folder, auth, undangan, otorisasi berlapis, data/realtime, i18n, PWA, keamanan, deployment, testing, ADR, risiko teknis |
-| [roadmap.md](./roadmap.md) | Milestone, 10 tahap implementasi (0–9), detail Tahap 1 Figma, Definition of Done, backlog Fase 2 |
+| [roadmap.md](./roadmap.md) | Milestone, ringkasan tahapan, Definition of Done, risiko, backlog Fase 2 |
 | [testing.md](./testing.md) | Strategi test: unit Vitest, `db:check` (173 cek), E2E Playwright, matriks PERM-01..40, performa 2.000 task, review keamanan & batasan |
 | [deployment.md](./deployment.md) | Runbook production: env vars, Supabase production, Resend/SMTP, Vercel, smoke test, backup/rollback, monitoring, rate limiting |
 | [uat-checklist.md](./uat-checklist.md) | Checklist UAT 26 skenario + sign-off untuk pengguna/pemilik produk |
-| [skill-plan.md](./skill-plan.md) | Rencana riset skill bertahap, guardrail anti-AI-slop, aturan hemat token, log riset |
 | [design/README.md](./design/README.md) | Handoff desain (Editorial Desk): token, komponen, layar, responsif/i18n/izin, peta Figma |
-| [skill-evals/](./skill-evals/) | Laporan evaluasi kandidat skill eksternal (`TF-SKILL-20261222-001..003`) |
-| [../AGENTS.md](../AGENTS.md) | Panduan singkat untuk agent yang bekerja di repo ini |
+| [../AGENTS.md](../AGENTS.md) | Panduan singkat untuk kontributor/agent yang bekerja di repo ini |
 
 ## Urutan Membaca
 
@@ -25,9 +23,8 @@ Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.m
 2. `permissions.md` — siapa boleh melakukan apa.
 3. `data-model.md` — bagaimana data dan izin disimpan/ditegakkan.
 4. `architecture.md` — bagaimana aplikasi disusun.
-5. `roadmap.md` — urutan pengerjaan dan gate.
-6. `skill-plan.md` — cara meriset skill dan menjaga kualitas.
-7. `design/README.md` — sistem desain & handoff untuk implementasi UI.
+5. `roadmap.md` — milestone, ringkasan tahapan, dan backlog Fase 2.
+6. `design/README.md` — sistem desain & handoff untuk implementasi UI.
 
 ## Keputusan Baseline MVP
 
@@ -44,5 +41,5 @@ Runbook production: [deployment.md](./deployment.md) · panduan test: [testing.m
 
 - Perubahan aturan izin harus mengubah `permissions.md` lebih dulu, lalu menyesuaikan PRD/data model/architecture.
 - Perubahan skema/RPC harus konsisten di `data-model.md`, `architecture.md`, dan migrasi SQL.
-- Setiap tahap yang selesai dicatat di `roadmap.md`; hasil riset skill dicatat di `skill-plan.md`.
+- Setiap perubahan skema/RPC dicatat di `data-model.md`; perubahan arsitektur/keputusan dicatat di `architecture.md`; perubahan rencana dicatat di `roadmap.md`.
 - Dokumen ditulis dalam Bahasa Indonesia; label UI dan nama teknis tetap dalam bahasa Inggris.

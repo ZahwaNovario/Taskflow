@@ -11,7 +11,7 @@ import { tabletScreens, mobileScreens } from "./screens-device.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, "dist");
 const outDir = path.join(dist, "s");
-fs.mkdirSync(dist, { recursive: true });
+fs.mkdirSync(outDir, { recursive: true });
 // Capture ledger written after the frames were imported into Figma (design/figma-capture.json).
 const capturePath = path.join(here, "figma-capture.json");
 const capture = fs.existsSync(capturePath) ? JSON.parse(fs.readFileSync(capturePath, "utf8")) : { frames: {} };

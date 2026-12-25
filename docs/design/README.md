@@ -1,6 +1,5 @@
-# Handoff Desain — Editorial Desk (Tahap 1)
+# Handoff Desain — Editorial Desk
 
-Status: **Tahap 1 selesai — menunggu persetujuan desain dari user** sebelum masuk Tahap 2.
 Tanggal: 22 Desember 2026 · File Figma: [Taskflow — Product Design (MVP)](https://www.figma.com/design/vZm4RQa5qmX8xqDR16X9bU) (`fileKey: vZm4RQa5qmX8xqDR16X9bU`).
 
 Arah visual **Editorial Desk**: kertas hangat, tinta gelap, satu aksen persimmon, tipografi Fraunces (display) + Geist (UI) + Geist Mono (label), kartu tugas yang terasa seperti potongan kertas, dan kicker mono sebagai catatan tepi. Tidak ada gradien dekoratif, emoji ikon, atau data palsu.
@@ -23,7 +22,7 @@ Arah visual **Editorial Desk**: kertas hangat, tinta gelap, satu aksen persimmon
 | `design/kit/components.css`, `screens.css`, `boards.css` | Seluruh gaya komponen, komposisi layar, dan board |
 | `design/kit/fonts/` | 17 file woff2 (Fraunces variable + italic, Geist, Geist Mono) + `fonts.css` + `manifest.json` — untuk `next/font/local` |
 | `design/data.mjs`, `ui.mjs`, `shell.mjs` | Konten contoh Studio North, ikon, avatar, badge, kartu, shell, drawer |
-| `design/screens-desktop.mjs`, `screens-device.mjs`, `boards*.mjs`, `build.mjs` | Generator 47 frame HTML + `design/dist/manifest.json` + galeri |
+| `design/screens-desktop.mjs`, `screens-device.mjs`, `boards*.mjs`, `build.mjs` | Generator 47 frame HTML + `design/dist/manifest.json` + galeri (output `design/dist/` dibuat ulang saat build) |
 | `design/prototype.html` + `design/proto/{proto.js,proto.css,copy.mjs}` | **Prototipe interaktif** (klik-tembus semua alur utama, desktop/tablet/mobile, EN/ID) |
 | `design/figma-capture.json` | Ledger node ID hasil capture ke Figma |
 | `src/app/globals.css` | Salinan token Editorial Desk untuk aplikasi + pemetaan Tailwind v4 (`@theme inline`); sinkron dengan `design/kit/tokens.css` |
@@ -33,10 +32,13 @@ Arah visual **Editorial Desk**: kertas hangat, tinta gelap, satu aksen persimmon
 ## Cara melihat
 
 ```bash
-# 1. Sajikan folder design/ (tanpa dependensi)
+# 1. Generate 47 frame HTML + manifest + galeri ke design/dist (sekali saja / setelah ubah generator)
+node design/build.mjs
+
+# 2. Sajikan folder design/ (tanpa dependensi)
 node design/server.mjs design 4173
 
-# 2. Buka di browser
+# 3. Buka di browser
 #    http://localhost:4173/prototype.html   → prototipe interaktif
 #    http://localhost:4173/dist/index.html  → galeri 47 frame statis
 ```
@@ -45,8 +47,8 @@ node design/server.mjs design 4173
 - Bahasa bertahan di `localStorage` dengan kunci `taskflow.lang`; `<html lang>` ikut berubah.
 - Skenario uji prototipe dan hasil QA tercatat di [screens.md](./screens.md) bagian 6.
 
-## Batasan yang perlu diketahui (Figma plan Starter)
+## Catatan file Figma
 
-- Kuota tool MCP Figma pada plan Starter habis untuk semua tool tulis/baca native (variabel, komponen, text style, prototype link, verifikasi). Satu-satunya jalur tulis yang tersedia adalah `generate_figma_design` (capture) dan `create_new_file`.
-- Karena itu **file Figma berisi 47 frame yang dapat diedit** (layer hasil capture dengan `bindVariables=true`), bukan komponen/variabel native. **Prototipe klik-tembus hidup di `design/prototype.html`**, bukan di link prototype Figma.
-- Jika plan di-upgrade, langkah berikutnya: buat variabel & komponen native dari `tokens.css`/`components.css`, lalu sambungkan frame dengan prototype link. Peta frame → node ID sudah tersedia di [figma-map.md](./figma-map.md).
+- File Figma berisi **47 frame yang dapat diedit** (layer hasil capture dengan `bindVariables=true`), bukan pustaka komponen/variabel native.
+- **Prototipe klik-tembus** ada di `design/prototype.html` (bukan di link prototype Figma).
+- Jika ingin menjadikan token/komponen sebagai variabel & komponen native, sumbernya ada di `design/kit/tokens.css` dan `design/kit/components.css` (lihat [components.md](./components.md)); peta frame → node ID ada di [figma-map.md](./figma-map.md).
